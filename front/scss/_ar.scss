@@ -1,33 +1,15 @@
 * {
   font-family: 'Changa', sans-serif;
 }
-
-header {
+body {
   direction: rtl;
 }
+.img-holder {
+  margin-right: 0 !important;
+  margin-left: 2rem;
+}
 
-.content {
-  .toolbar-container {
-    direction: rtl;
-  }
-  .product {
-    direction: rtl;
-  }
-  .pagination {
-    direction: rtl;
-  }
-
-  .quick-view {
-    direction: rtl;
-
-    .img-holder {
-      margin-right: 0 !important;
-      margin-left: 2rem;
-    }
-    
-    .close {
-      right: auto !important;
-      left: 1.3rem !important;
-    }
-  }
+.close {
+  right: auto !important;
+  left: 1.3rem !important;
 }

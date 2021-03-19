@@ -1,0 +1,22 @@
+.login
+  .container
+    h1.title.inline-center انشاء حساب
+    form(action="<?php echo $_SERVER['PHP_SELF']; ?>" method='post')
+      .input-container
+        input#username(type='text' name='username')
+        label(for='username') اسم المستخدم
+      .input-container
+        input#password(type='number' name='phone')
+        label(for='phone') رقم الهاتف (واتساب)
+      .input-container
+        input#password(type='email' name='email')
+        label(for='email') البريد الألكتروني
+      .input-container
+        input#password(type='addres' name='addres')
+        label(for='addres') العنوان : مثال (تركيا / اسطنبول)
+      .input-container
+        input#password(type='password' name='pass')
+        label(for='password') كلمة المرور
+      .input-container
+        input#remeber(type='checkbox' name='remeber')
+        label(for='remeber').checkbox تذكرني

@@ -23,7 +23,7 @@
       .info
         span عرض 20 منتج من اصل 50 نتيجة
     .products-container
-      .row 
+      .row(data-page="1")
         .col-md-3
           .product
             .product-img
@@ -51,10 +51,8 @@
               a.contact طلب عبر واتساب 
                 i.fab.fa-whatsapp
     .pagination
-      ul.unstyled.pages
-        li 1
-        li 2
-        li 3
-        li 4
-
-        <link rel="preconnect" href="https://fonts.gstatic.com">
+      ul#pagination.unstyled.pages
+        li(data-page="1") 1
+        li(data-page="2") 2
+        li(data-page="3") 3
+        li(data-page="4") 4

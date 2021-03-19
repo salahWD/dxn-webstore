@@ -8,8 +8,8 @@ let reload    = require("gulp-livereload");
 let prefixer  = require("gulp-autoprefixer");
 
 gulp.task("html", () => {
-  return gulp.src("front/index.pug")
-  .pipe(pug())
+  return gulp.src("front/*.pug")
+  .pipe(pug({pretty: true}))
   .pipe(gulp.dest("dist"))
   .pipe(reload())
 });
