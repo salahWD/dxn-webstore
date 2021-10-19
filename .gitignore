@@ -1,2 +1,2 @@
-# ignore NPM_MODULES 
-node_modules
+.tmp.drivedownload
+assets
