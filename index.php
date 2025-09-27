@@ -1,0 +1,84 @@
+<?php
+  session_start();
+  include 'init.php';
+  
+  $products_info = get_products($country["id"]);// products info ( count & list of products )
+  
+  $products = $products_info[1];// products array
+  $count_view = $products_info[0];// products count
+
+  include $inc . 'header.php';
+
+?>
+<div class="content">
+  <div class="quick-view" id="model">
+    <div class="quick-view-bg" id="model-bg"></div>
+    <div class="quick-view-content">
+      <?php if (isset($_SESSION["user"]) && !empty($_SESSION["user"])):?>
+        <span data-url="localhost/dxn_product/index.php?owner=<?php echo $owner['token'];?>&country=<?php echo $country['id'];?>" id="share" class="share"><i class="fas fa-fw fa-copy"></i></span>
+      <?php endif;?>
+      <div class="img-holder"><img loading="lazy" src="https://via.placeholder.com/450.png/000/FFF" id="model-img"></div>
+      <div class="info"> 
+        <h2 class="title" id="model-title"></h2>
+        <p class="description" id="model-description"> </p>
+        <div class="request-btn">
+          <div class="price-container">
+            <div class="flag-container">
+              <div class="flag">
+                <img src="<?php echo $img_folder . $country['flag'];?>" alt="<?php echo $country['name'];?> flag">
+              </div>
+            </div>
+            <p class="price" id="model-price"></p>
+          </div>
+          <a target="_blank" class="contact" id="model-contact" href="">طلب عبر واتساب <i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div><span class="close" id="model-close"><i class="far fa-times-circle"></i></span>
+    </div>
+  </div>
+  <div class="container">
+    <div class="toolbar-container">
+      <div class="options">
+        <div class="d-sm-none d-xl-block">
+          <div class="view">
+            <button class="active" id="window-view"><i class="fas fa-border-all"></i></button>
+            <button id="full-view"><i class="fas fa-th-list"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="info"><span><?php echo $count_view;?> منتج متوفر في <?php echo $country["name"];?> </span></div>
+    </div>
+    <div class="products-container">
+      <?php foreach ($products as $index => $product):?>
+        <?php if ($index == 0): ?>
+          <div class="row page active" data-page="<?php echo $pagination_count;?>">
+        <?php elseif ($index % $item_count_in_page == 0):?>
+          <?php $pagination_count++;?>
+          </div>
+          <div class="row page" data-page="<?php echo $pagination_count;?>">
+        <?php endif;?>
+            <div class="col-sm-6 col-lg-4 col-xl-3">
+              <div class="product" id="<?php echo $product['id']?>">
+                <div class="product-img">
+                  <img loading="lazy" src="<?php echo $img_folder . $product['img'];?>">
+                  <i class="quick-view-btn far fa-eye fa-lg"></i>
+                </div>
+                <div class="info">
+                  <h3 class="name"><?php echo $product['name'];?></h3>
+                  <p class="price"><?php echo $product['price'];?> <?php echo $country['currency'];?></p>
+                  <p class="description"><?php echo $product['description'];?></p><a class="contact" target="_blank" href="https://web.whatsapp.com/send?phone=<?php echo $owner['phone_number'];?>&text=<?php echo product_msg($product['name'], $product['price'], $product['id']);?>">طلب عبر واتساب <i class="fab fa-whatsapp"></i></a>
+                </div>
+              </div>
+            </div>
+      <?php endforeach;?>
+      </div>
+    </div>
+    <div class="pagination">
+      <ul id="pagination" class="unstyled pages">
+        <?php for ($i=0; $i < $pagination_count; $i++):?>
+          <li <?php if($i==0){echo 'class="active"';}?> data-page="<?php echo $i + 1;?>"><?php echo $i + 1;?></li>
+        <?php endfor;?>
+      </ul>
+    </div>
+  </div>
+</div>
+<?php include $inc . 'footer.php';?>
