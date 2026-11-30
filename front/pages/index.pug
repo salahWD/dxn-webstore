@@ -1,0 +1,58 @@
+.content
+  .quick-view#model
+      .quick-view-bg#model-bg
+      .quick-view-content
+        .img-holder
+          img(src="https://via.placeholder.com/450.png/000/FFF")#model-img
+        .info 
+          h2#model-title.title product title
+          p#model-description.description Lorem ipsum dolor sit amet consectetur adipisicing elit.consectetur adipisicing elit. 
+          p#model-price.price price: 150$
+          a(href="https://wa.me/00905314303352", class="contact") إضافة الى السلة 
+              i.fab.fa-whatsapp
+        span#model-close.close
+          i.far.fa-times-circle
+  .container
+    .toolbar-container
+      .options 
+        .view
+          button#window-view.active
+            i.fas.fa-border-all
+          button#full-view
+            i.fas.fa-th-list
+      .info
+        span عرض 20 منتج من اصل 50 نتيجة
+    .products-container
+      .row(data-page="1")
+        .col-md-3
+          .product
+            .product-img
+              img(src="https://via.placeholder.com/250x200.png/d4d4d4/0a0a0a")
+              span.quick-view-btn
+                i.far.fa-eye.fa-lg
+                span.tooltip نظرة سريعة
+            .info
+              h3.name شاي مورينزي
+              p.price 12$
+              p.description منتجافضل شاي عرفه التاريخ من ماليزيا بسعر رائع وجوده عالية جدا
+              a(href="https://wa.me/00905314303352", class="contact") إضافة الى السلة 
+                i.fab.fa-whatsapp
+        .col-md-3
+          .product
+            .product-img
+              img(src="https://via.placeholder.com/250x200.png/333333/0a0a0a")
+              span.quick-view-btn
+                i.far.fa-eye.fa-lg
+                span.tooltip نظرة سريعة
+            .info
+              h3.name سبايرولينا 55جم
+              p.price 30$
+              p.description منتج مقدم من شركة دي اكس ان . هذا مجرد نص تعبيري تجريبي سيتم تغيره قبل نشر الموقع
+              a.contact إضافة الى السلة 
+                i.fab.fa-whatsapp
+    .pagination
+      ul#pagination.unstyled.pages
+        li(data-page="1") 1
+        li(data-page="2") 2
+        li(data-page="3") 3
+        li(data-page="4") 4

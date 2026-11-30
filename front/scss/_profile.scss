@@ -1,0 +1,53 @@
+.profile {
+  padding-top: 5rem;
+  padding-bottom: 3rem;
+  form {
+    width: 100%;
+    max-width: none;
+    align-items: center;
+    .flag {
+      top: 0;
+      left: 0;
+      width: 40px;
+      padding: 4px;
+      object-fit: fill;
+      border-radius: 50%;
+      position: absolute;
+      box-shadow: 0 0 3px #0f0f0fa2;
+      object-position: center center;
+    }
+    input, .cancel {
+      @media (max-width: 767px) {
+        width: 100% !important;
+      }
+    }
+    input[disabled] {
+      padding-left: 45px;
+    }
+    .input-container {
+      margin-left: 0;
+      margin-right: 0;
+      @media (max-width: 767px) {
+        width: 100% !important;
+      }
+    }
+    .input-container input:not([type="checkbox"]) {
+      width: 32rem;
+    }
+    .cancel {
+      text-align: center;
+      background-color: #d04b22;
+      text-decoration: none;
+      width: 32rem;
+      color: #fff;
+      display: block;
+      cursor: pointer;
+      font-size: 1rem;
+      user-select: none;
+      border-radius: 5rem;
+      padding: 0.3rem 0.8rem;
+      border: 1px solid #aaa;
+      box-shadow: 0 0 4px 0 #aaa;
+    }
+  }
+}

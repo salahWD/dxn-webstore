@@ -1,0 +1,58 @@
+$colors: (
+  'gray': (50: #f9fafb,
+    100: #f3f4f6,
+    500: #6b7280,
+    900: #111827,
+  ),
+  'green': (50: #f0fcf4,
+    100: #eafdf1,
+    600: #3eb125,
+    700: #34a11b,
+  ),
+  'violet': (600: #28e36c,
+  ),
+);
+
+.cart {
+  position: fixed;
+  left: 0;
+  top: max(25%, 90px);
+  z-index: 10;
+
+  .cart-icon {
+    background-color: map-get($colors, 'green', 600);
+    padding: 20px 20px 10px 30px;
+    border-radius: 0 10px 10px 0;
+
+    .box {
+      position: relative;
+
+      span {
+        visibility: hidden;
+        position: absolute;
+        right: 0;
+        top: 0;
+        transform: translate(50%, -50%);
+        background-color: rgb(243, 29, 29);
+        width: 22px;
+        height: 22px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 16px;
+        border-radius: 50%;
+
+        &.active {
+          visibility: visible;
+        }
+      }
+
+      svg {
+        color: map-get($colors, 'gray', 50);
+        width: 30px;
+      }
+    }
+  }
+}

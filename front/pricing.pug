@@ -1,0 +1,29 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(http-equiv="X-UA-Compatible", content="IE=edge")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+
+    //- main arabic font from google fonts
+    link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Changa:wght@200;300;400;500;600;700;800&display=swap")
+    //- main style from css directory
+    link(rel="stylesheet", href="./css/main.css")
+    //- font awesome lib from cdn
+    link(rel="stylesheet", href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css")
+    //- bootstrap grid from cds
+    link(rel="stylesheet", href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap-grid.min.css")
+
+    title index page
+  body
+    //- header component
+    include include/header
+
+    //- page content component
+    include pages/pricing
+    
+    //- footer component
+    include include/footer
+
+    //- all js files
+    include include/js
