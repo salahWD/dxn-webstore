@@ -1,0 +1,93 @@
+// The one unit: the message bubble (one radius, one tail). It builds the product card, the category tile,
+// the chip, the notice and the form. Timestamps, ticks and typing dots are the state vocabulary.
+
+.bubble {
+  position: relative; background: var(--bubble-in); color: var(--p-ink);
+  border-radius: var(--r-bubble); box-shadow: var(--bubble-shadow);
+  --line: rgb(13 32 24 / .1); --line-strong: rgb(13 32 24 / .2); --ink: var(--p-ink); --muted: var(--p-muted); --bg: var(--p-surface);
+}
+// incoming (the distributor): the tail on the start side, at the top
+.bubble--in { border-start-start-radius: var(--r-tail); }
+.bubble--in::before {
+  content: ""; position: absolute; top: 0; inset-inline-start: calc(-1 * var(--tail)); width: var(--tail); height: 12px;
+  background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%);   /* RTL: the start is the right edge */
+}
+// outgoing (the shopper's order): pale green, the tail on the end side
+.bubble--out { background: var(--bubble-out); border-start-end-radius: var(--r-tail); }
+.bubble--out::before {
+  content: ""; position: absolute; top: 0; inset-inline-end: calc(-1 * var(--tail)); width: var(--tail); height: 12px;
+  background: inherit; clip-path: polygon(0 0, 100% 0, 100% 100%);   /* RTL: the end is the left edge */
+}
+
+.bubble__meta {
+  display: inline-flex; align-items: center; gap: 4px; float: inline-end; margin-top: var(--s-2); margin-inline-start: var(--s-3);
+  font-size: 12px; line-height: 1; color: var(--p-muted); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.ticks { display: inline-flex; color: #7d8f84; transition: color 300ms ease; }
+.ticks .ic { width: 16px; height: 16px; stroke-width: 2.2; }
+.ticks.is-sent { color: var(--tick); }
+
+// the typing dots precede the distributor's bubble
+.thread__typing {
+  display: inline-flex; gap: 4px; align-items: center; align-self: flex-start; width: max-content;
+  padding: 12px 14px; border-radius: var(--r-bubble); border-start-start-radius: var(--r-tail);
+  background: var(--bubble-in); box-shadow: var(--bubble-shadow);
+}
+.thread__typing span { width: 7px; height: 7px; border-radius: 50%; background: #8aa094; }
+@media (prefers-reduced-motion: no-preference) {
+  .thread__typing.is-on span, .is-typing .thread__typing span { animation: typing 1.1s ease-in-out infinite; }
+  .thread__typing span:nth-child(2) { animation-delay: .15s !important; }
+  .thread__typing span:nth-child(3) { animation-delay: .3s !important; }
+}
+@keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: .55; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+// the category code: one mark per category (the shape is the code; the colour stays green)
+.mark-cat {
+  display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 8px;
+  background: #dcefe2; color: var(--p-accent);
+}
+.mark-cat .ic { width: 16px; height: 16px; stroke-width: 1.9; }
+
+// a price is never bare: the flag and the dollar travel with the number, in tabular figures
+.price { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--p-ink); white-space: nowrap; }
+.price__flag { width: 20px; height: 14px; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px rgb(13 32 24 / .12); flex: none; }
+.price__n { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; font-size: 1.12em; }
+
+// the product line under the mark
+.pcard__cat { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-small); font-weight: 500; color: var(--p-muted); }
+
+// chips: the quick replies (bubble radius)
+.chip {
+  display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-4) 0 var(--s-3);
+  border-radius: var(--r-bubble); border: 1px solid rgb(13 32 24 / .14); background: var(--bubble-in); color: var(--p-ink);
+  font: 500 15px/1.2 var(--font-text); cursor: pointer; white-space: nowrap;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.chip .mark-cat { width: 24px; height: 24px; border-radius: 7px; }
+.chip:hover { border-color: rgb(13 32 24 / .3); transform: translateY(-1px); }
+.chip:active { transform: translateY(0) scale(.98); }
+// where you are is lit
+.chip[aria-pressed="true"], .chip[aria-current="page"] { background: var(--p-ink); color: #ffffff; border-color: var(--p-ink); }
+.chip[aria-pressed="true"] .mark-cat, .chip[aria-current="page"] .mark-cat { background: rgb(255 255 255 / .14); color: #9fe8b9; }
+.chip__n { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--p-muted); min-width: 2ch; text-align: center; }
+.chip[aria-current="page"] .chip__n { color: #b9cdbf; }
+
+// ---------------------------------------------------------------- buttons
+// the one filled colour: the order green with a dark-ink label (8.3:1), the WhatsApp glyph before the words.
+// One label size for every button at every width (15px); the sizes differ only in height.
+.btn { gap: var(--s-2); font-family: var(--font-text); font-weight: 600; font-size: 15px; }
+.btn--primary, .ground-inverse .btn--primary, .footer--dark .btn--primary { background: var(--order); color: var(--order-ink); border-color: transparent; }
+.btn--primary:hover, .ground-inverse .btn--primary:hover, .footer--dark .btn--primary:hover { background: var(--order-hover); color: var(--order-ink); }
+.btn--primary:focus-visible { outline-color: var(--p-ink); }
+.ground-inverse .btn--primary:focus-visible, .footer--dark .btn--primary:focus-visible { outline-color: #ffffff; }
+.btn--order .ic--wa { width: 20px; height: 20px; }
+.btn--sm { height: 40px; padding-inline: var(--s-3); font-size: 15px; }
+.btn--sm .ic--wa { width: 17px; height: 17px; }
+.btn--lg { height: 56px; padding-inline: var(--s-6); font-size: 15px; }
+.btn--lg .ic--wa { width: 24px; height: 24px; }
+.btn.is-static { pointer-events: none; }
+// a form's submit: the ink, filled (the green stays for ordering)
+.btn--ink { background: var(--p-ink); color: #ffffff; border-color: transparent; }
+.btn--ink:hover { background: #1d3a2d; }
+.btn--secondary { background: transparent; }
+.ground-inverse .btn--secondary { color: var(--p-inv-ink); border-color: rgb(238 242 236 / .35); }

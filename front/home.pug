@@ -1,29 +1,194 @@
-doctype html
-html(lang="en")
-  head
-    meta(charset="UTF-8")
-    meta(http-equiv="X-UA-Compatible", content="IE=edge")
-    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+include include/layout
 
-    //- main arabic font from google fonts
-    link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Changa:wght@200;300;400;500;600;700;800&display=swap")
-    //- main style from css directory
-    link(rel="stylesheet", href="./css/main.css")
-    //- font awesome lib from cdn
-    link(rel="stylesheet", href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css")
-    //- bootstrap grid from cds
-    link(rel="stylesheet", href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap-grid.min.css")
+- var heroIds = [5, 18, 4, 11]
+- var hp = byId(heroIds[0])
+- var hcat = catById(hp.category)
+- var shortName = { 5: 'قهوة لينجزي السوداء', 18: 'حبوب سبايرولينا', 4: 'معجون أسنان جانوزي', 11: 'كريم شجرة الشاي' }
+- var payload = heroIds.map(function (id) { var p = byId(id); return { id: p.id, name: p.name, price: p.price, img: p.img, cat: p.category, catName: catById(p.category).name, line: firstLine(p.description) }; })
 
-    title home page
-  body
-    //- header component
-    include include/header
++page({ title: 'طريق الصحة: منتجات DXN الصحية تطلبها برسالة واتساب', description: '51 منتجاً من DXN: قهوة وشاي بالجانوديرما، مكملات غذائية، عناية شخصية ومستحضرات تجميل. اختر بلدك لترى السعر بالدولار، ثم أرسل طلبك برسالة واتساب جاهزة.', ogDescription: 'اختر منتج DXN، واقرأ رسالة الطلب بسعر بلدك، وأرسلها على واتساب.', current: 'home', moment: true })
 
-    //- page content component
-    include pages/home
-    
-    //- footer component
-    include include/footer
+  //- HERO (product): the words on the start side, the conversation on the end side.
+  //- The conversation works: pick a product, set how many, and the order message rewrites itself before you send it.
+  section.hero.hero--product.hero--chat(data-enter aria-labelledby="hero-h")
+    .wrap
+      .hero-text.hero__in
+        .hero__copy
+          h1#hero-h منتجات DXN الصحية، تطلبها برسالة واتساب
+          p.hero__lead
+            | قهوة وشاي بالجانوديرما، مكملات غذائية، عناية شخصية ومستحضرات تجميل.
+            |
+            strong.hero__fact
+              | 51 منتجاً بأسعار
+              |
+              span(data-country-name)= country.name
+              |
+              | بالدولار
+            | ، ورسالة الطلب نكتبها عنك.
+          .btn-row
+            a.btn.btn--secondary(href="index.html") تصفّح المنتجات الـ51
+          p.hero__note
+            span جرّبها هنا: اختر المنتج والكمية
+            svg.hero__arrow(viewBox="0 0 96 48" aria-hidden="true" focusable="false")
+              path(d="M90 8c-14 2-30 9-42 20-8 7-17 11-34 12")
+              path(d="M22 31l-9 9 11 4")
+        .chat.thread(data-thread)
+          script#thread-data(type="application/json")!= JSON.stringify(payload).replace(/</g, '\u003c')
+          .chat__head
+            img.thread__avatar(src=site.logo alt="" width="40" height="40")
+            p.chat__who
+              b= site.name
+              span.chat__status(data-status data-idle="موزع منتجات DXN") موزع منتجات DXN
+          .chat__body
+            .thread__typing(aria-hidden="true")
+              span
+              span
+              span
+            .bubble.bubble--in.chat__photo(data-bubble)
+              a.chat__media(href='index.html?product=' + hp.id data-t="link" tabindex="-1" aria-hidden="true")
+                img.thread__img(src='img/products/' + hp.img alt=hp.name width="400" height="350" fetchpriority="high" data-t="img")
+              .chat__caption
+                p.pcard__cat(data-t="cat")
+                  +mark(hp.category)
+                  span= hcat.name
+                p.thread__name
+                  a.m-link.m-link--bare(href='index.html?product=' + hp.id data-t="name")= hp.name
+                .chat__row
+                  p.thread__price
+                    +price(hp)
+                  span.bubble__meta(aria-hidden="true")
+                    time(data-now) الآن
+            .thread__chips(role="group" aria-label="اختر منتجاً لرسالة الطلب")
+              each id, i in heroIds
+                - var cp = byId(id)
+                button.chip(type="button" data-pick=id aria-pressed=i === 0 ? 'true' : 'false')
+                  +mark(cp.category)
+                  span= shortName[id]
+            .bubble.bubble--out.thread__order(data-bubble)
+              p.thread__label رسالة طلبك
+              +order-msg(hp, { 'data-order-msg': '' })
+              span.bubble__meta
+                time(data-now) الآن
+                span.ticks(data-ticks aria-label="لم تُرسل بعد")
+                  +icon('check')
+          .thread__composer.chat__composer
+            +qty
+            +order-btn(orderHref(hp), 'thread__send', { 'data-order-link': '' })
 
-    //- all js files
-    include include/js
+  //- CATEGORIES: the four codes, each with its photograph from the client's banners
+  section.section#categories(aria-labelledby="cat-h")
+    .wrap
+      .section-head.section-head--split
+        div
+          h2#cat-h أقسام منتجات DXN الأربعة
+          p.section-lead مشروبات صحية حارة وباردة، مكملات غذائية لك ولأسرتك، وعناية شخصية ومستحضرات تجميل طبيعية. لكل قسم علامة تجدها على كل منتج منه.
+        a.link(href="category.html")
+          | كل الأقسام
+          svg.m-arrow(viewBox="0 0 12 12" aria-hidden="true")
+            path.m-arrow__stem(d="M1 6h8")
+            path.m-arrow__head(d="M4.5 2.5 8 6l-3.5 3.5")
+      ul.cats.fill(role="list")
+        each c in categories
+          li
+            a.cat-tile.bubble(href='index.html?category=' + c.id)
+              span.cat-tile__photo
+                img(src='img/categories/' + catPhoto[c.id] + '.webp' alt=catAlt[c.id] width="720" height="900" loading="lazy" decoding="async")
+              span.cat-tile__text
+                span.cat-tile__name
+                  +mark(c.id)
+                  span= c.name
+                span.cat-tile__count= countLabel(c.count)
+
+  //- HOW (moment: pinned-chapters): three steps, each pictured as the thread at that step
+  section.section#how(style="--h: 2" data-moment="pinned-chapters" aria-labelledby="how-h")
+    .wrap.mo-pc__grid
+      .mo-pc__text
+        h2#how-h الطلب رسالة واحدة على واتساب
+        ol.mo-pc__steps
+          li.mo-pc__step
+            h3 اختر المنتج وسعر بلدك
+            p
+              span.mo-pc__p-in اختر علم بلدك أعلى الصفحة فتظهر الأسعار بالدولار لبلدك، ثم افتح أي منتج لترى صورته ووصفه وسعره.
+            figure.mo-pc__visual.mo-pc__visual--lit(role="img" aria-label="منتج قهوة لينجزي السوداء بسعر 19 دولاراً مع أعلام البلدان السبعة")
+              .demo-thread
+                .bubble.bubble--in.demo-product
+                  img(src='img/products/' + hp.img alt="" width="400" height="350" loading="lazy")
+                  .thread__info
+                    p.thread__name= hp.name
+                    p.thread__price
+                      +price(hp)
+                ul.demo-flags(role="list")
+                  each c in countries
+                    li(class=c.id === country.id ? 'is-on' : undefined)
+                      img(src='img/flags/' + c.flag alt="" width="24" height="16" loading="lazy")
+                      span= countryAr[c.id]
+          li.mo-pc__step
+            h3 نكتب رسالة الطلب عنك
+            p
+              span.mo-pc__p-in اسم المنتج وسعره ورابطه في رسالة جاهزة، تقرؤها قبل أن ترسلها وتضيف إليها ما تريد.
+            figure.mo-pc__visual.mo-pc__visual--lit(role="img" aria-label="رسالة طلب جاهزة فيها اسم المنتج وسعره ورابطه")
+              .demo-thread
+                .bubble.bubble--out.demo-order
+                  p.thread__label رسالة طلبك
+                  +order-msg(hp)
+                  span.bubble__meta
+                    time 10:24
+                    span.ticks
+                      +icon('check')
+          li.mo-pc__step
+            h3 أرسلها على واتساب
+            p
+              span.mo-pc__p-in تُفتح الرسالة على رقم موزع طريق الصحة، فتتفقان في المحادثة نفسها على الدفع والتوصيل عبر فروع DXN.
+            figure.mo-pc__visual.mo-pc__visual--lit(role="img" aria-label="الرسالة أُرسلت إلى الموزع وهو يكتب الرد")
+              .demo-thread
+                .bubble.bubble--out.demo-sent
+                  p.thread__msg= 'مرحبا اريد أن أطلب: ' + hp.name
+                  span.bubble__meta
+                    time 10:24
+                    span.ticks.is-sent
+                      +icon('checks')
+                .thread__typing.is-on(aria-hidden="true")
+                  span
+                  span
+                  span
+                .thread__composer.demo-composer
+                  p.thread__field
+                    +icon('link', 'thread__field-ic')
+                    span تُفتح الرسالة في واتساب جاهزة للإرسال
+                  span.demo-send
+                    +wa-glyph
+      .mo-pc__visuals.frame
+
+  //- PICKS (dark band): one product from each category, each card opens its product
+  section.section.ground-inverse#picks(aria-labelledby="picks-h")
+    .wrap
+      .section-head.section-head--split
+        div
+          h2#picks-h منتج من كل قسم
+          p.section-lead كل منتج يفتح بصورته ووصفه وسعره لبلدك، ومعه رسالة طلبه جاهزة.
+        a.link(href="index.html")
+          | كل المنتجات الـ51
+          svg.m-arrow(viewBox="0 0 12 12" aria-hidden="true")
+            path.m-arrow__stem(d="M1 6h8")
+            path.m-arrow__head(d="M4.5 2.5 8 6l-3.5 3.5")
+      .picks.fill
+        each id in [42, 30, 15, 64]
+          +product-card(byId(id), { desc: true })
+
+  //- JOIN: the client's own invitation to sell DXN as a free marketer
+  section.section#join(aria-labelledby="join-h")
+    .wrap.grid.grid--middle
+      .span-6.join__text
+        h2#join-h انضم إلى DXN كمسوّق حر
+        p.join__lead فرصة لكل طموح، رجلاً أو امرأة، موظفاً أو ربة منزل.
+        p إن كنت ترغب أن يكون لك مصدر دخل باستثمار وقت فراغك فيمكنك الآن البدء معنا كمسوق حر، دون التزام بدوام محدد ولا مكان عمل، ولا تحتاج رأس مال كبير لتبدأ مشروعك. من أي بلد تستطيع أن تبدأ معنا، وأن تكون شريكاً في الأرباح عبر شراكتك معنا في المبيعات من خلال فروعنا حول العالم.
+        .btn-row
+          a.btn.btn--secondary(href=joinHref target="_blank" rel="noopener") اسأل عن الانضمام
+          a.link(href="signup.html")
+            | أنشئ حساب موزع
+            svg.m-arrow(viewBox="0 0 12 12" aria-hidden="true")
+              path.m-arrow__stem(d="M1 6h8")
+              path.m-arrow__head(d="M4.5 2.5 8 6l-3.5 3.5")
+      .span-5.start-8
+        .join__photo.bubble
+          img(src="img/categories/drinks-packs.webp" alt="ثلاث عبوات من قهوة DXN: لينجزي السوداء والكورديسيبس ولينجزي 3 في 1" width="720" height="390" loading="lazy" decoding="async")

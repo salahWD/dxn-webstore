@@ -1,0 +1,118 @@
+//- Health Way (طريق الصحة) store: shared data helpers and components.
+//- The catalogue (products, categories, countries) comes from front/data/catalog.json (pug -O).
+-
+  var site = {
+    name: 'طريق الصحة',
+    origin: 'http://health.happiness2u.com',
+    wa: '96181517910',
+    logo: 'https://via.placeholder.com/100.png/09f/DDD'
+  };
+  var countryAr = { 1: 'تركيا', 2: 'السعودية', 3: 'الأردن', 4: 'الإمارات', 5: 'قطر', 11: 'العراق', 12: 'لبنان' };
+  var country = { id: 12, name: 'لبنان', flag: 'lebanon.png' };
+  var catMark = { 1: 'coffee', 2: 'pill', 3: 'droplet', 4: 'sparkles' };
+  var catPhoto = { 1: 'drinks', 2: 'supplements', 3: 'personal-care', 4: 'cosmetics' };
+  var catAlt = {
+    1: 'علب قهوة وشاي لينجزي من DXN مع فنجان قهوة',
+    2: 'علب مكملات DXN الغذائية من الفطر الريشي والسبايرولينا',
+    3: 'معجون أسنان وصابون وشامبو جانوزي من DXN',
+    4: 'مستحضرات تجميل الألوفيرا وجانوزي من DXN'
+  };
+  var orderLabel = 'اطلب عبر واتساب';
+  function byId(id) { for (var i = 0; i < products.length; i++) { if (products[i].id === id) return products[i]; } }
+  function catById(id) { for (var i = 0; i < categories.length; i++) { if (categories[i].id === id) return categories[i]; } }
+  function orderText(p) {
+    return 'مرحبا اريد أن أطلب: ' + p.name + '\nالسعر: ' + p.price + ' دولار\nالرابط: ' + site.origin + '/index.php?product=' + p.id + '\nشكرا جزيلا';
+  }
+  function orderHref(p) { return 'https://wa.me/' + site.wa + '?text=' + encodeURIComponent(orderText(p)); }
+  var helloText = 'مرحبا، أريد أن أطلب منتجات DXN';
+  var helloHref = 'https://wa.me/' + site.wa + '?text=' + encodeURIComponent(helloText);
+  var joinText = 'مرحبا، أريد أن أعرف كيف أنضم إلى DXN كمسوق حر';
+  var joinHref = 'https://wa.me/' + site.wa + '?text=' + encodeURIComponent(joinText);
+  // the database stored some emoji as "?" (latin1 column): drop a lone "?" that stands where an emoji was
+  function cleanText(s) {
+    return String(s || '').replace(/\r/g, '').replace(/(^|[\s،.!])\?+(?=\s|$)/g, '$1').replace(/([☀-➿️]|[\uD83C-\uDBFF][\uDC00-\uDFFF])\?+/g, '$1').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  function firstLine(s) {
+    var t = cleanText(s).split('\n')[0];
+    return t.length > 120 ? t.slice(0, 118).replace(/\s+\S*$/, '') + '…' : t;
+  }
+  function countLabel(n) { return n + (n > 10 ? ' منتجاً' : ' منتجات'); }
+
+//- An icon from the sprite (icons.pug): one stroke, one weight.
+mixin icon(name, cls)
+  svg(class=['ic', cls] aria-hidden="true" focusable="false")
+    use(href='#i-' + name)
+
+//- The category code: one mark per category, used identically on chips, cards and messages.
+mixin mark(catId)
+  span.mark-cat(data-cat=catId)
+    +icon(catMark[catId])
+
+//- A price is never bare: the flag and the currency travel with the number.
+mixin price(p)
+  span.price
+    img.price__flag(src='img/flags/' + country.flag alt='' width="20" height="14" data-country-flag)
+    bdi.price__n(dir="ltr")= '$' + p.price
+    span.visually-hidden= ' بسعر ' + country.name
+
+//- The order message as the shopper reads it: one line a row, the link kept left to right.
+mixin order-msg(p, attrs)
+  p.thread__msg&attributes(attrs || {})
+    each line in orderText(p).split('\n')
+      if line.indexOf('http') > -1
+        span.msg-line
+          = line.slice(0, line.indexOf('http'))
+          bdi.msg-url(dir="ltr")= line.slice(line.indexOf('http'))
+      else
+        span.msg-line= line
+
+//- The WhatsApp glyph (Simple Icons, CC0) for the order button.
+mixin wa-glyph
+  svg.ic.ic--wa(viewBox="0 0 24 24" aria-hidden="true" focusable="false")
+    use(href="#i-whatsapp")
+
+//- The one order button: green, dark-ink label, the same words everywhere.
+//- How many: store.js writes the number into the order message and its total. One is the default and the least.
+mixin qty
+  .qty(role="group" aria-label="الكمية")
+    button.qty__btn(type="button" data-qty="-1" aria-label="أنقص الكمية" disabled)
+      +icon('minus')
+    output.qty__n(data-qty-n aria-live="polite") 1
+    button.qty__btn(type="button" data-qty="1" aria-label="زِد الكمية")
+      +icon('plus')
+
+mixin order-btn(href, cls, extra)
+  - var obw = orderLabel.split(' ')
+  a.btn.btn--primary.btn--order(class=cls href=href target="_blank" rel="noopener")&attributes(extra || {})
+    +wa-glyph
+    span
+      | #{obw[0]}
+      span.btn__via= ' ' + obw.slice(1).join(' ')
+
+//- A product card: one bubble (radius and tail shared with every component).
+mixin product-card(p, opts)
+  - opts = opts || {}
+  - var cat = catById(p.category)
+  article.pcard.bubble(id='p' + p.id data-product=p.id data-cat=p.category data-name=p.name data-price=p.price data-img=p.img)
+    a.pcard__media(href='index.html?product=' + p.id data-open-product=p.id tabindex="-1" aria-hidden="true")
+      img(src='img/products/' + p.img alt=p.name width="400" height="350" loading=opts.eager ? 'eager' : 'lazy' decoding="async")
+    .pcard__body
+      p.pcard__cat
+        +mark(p.category)
+        span= cat.name
+      #{opts.h || 'h3'}.pcard__name
+        a(href='index.html?product=' + p.id data-open-product=p.id)= p.name
+      if opts.desc
+        - var line = firstLine(p.description)
+        if line
+          p.pcard__desc= line
+      .pcard__foot
+        +price(p)
+        if opts.order
+          //- the words after the verb step aside when the card is too narrow for them (they stay in the link's name)
+          - var ow = orderLabel.split(' ')
+          a.btn.btn--primary.btn--order.btn--sm(href=orderHref(p) target="_blank" rel="noopener" data-order=p.id)
+            +wa-glyph
+            span
+              | #{ow[0]}
+              span.btn__via= ' ' + ow.slice(1).join(' ')

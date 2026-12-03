@@ -1,2 +1,8 @@
 .tmp.drivedownload
 assets
+
+# Local design-tool state: browser profiles, screenshots, checker runtime
+.taste-skill/chrome-*/
+.taste-skill/gate/
+.taste-skill/shots/
+dist/.taste-skill/

@@ -1,29 +1,90 @@
-doctype html
-html(lang="en")
-  head
-    meta(charset="UTF-8")
-    meta(http-equiv="X-UA-Compatible", content="IE=edge")
-    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+include include/layout
 
-    //- main arabic font from google fonts
-    link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Changa:wght@200;300;400;500;600;700;800&display=swap")
-    //- main style from css directory
-    link(rel="stylesheet", href="./css/main.css")
-    //- font awesome lib from cdn
-    link(rel="stylesheet", href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css")
-    //- bootstrap grid from cds
-    link(rel="stylesheet", href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap-grid.min.css")
+//- the dialog starts filled with the first product (store.js refills it with the one opened)
+- var dp = products[0]
+- var payload = products.map(function (p) { return { id: p.id, name: p.name, price: p.price, img: p.img, cat: p.category, catName: catById(p.category).name, desc: cleanText(p.description) }; })
 
-    title index page
-  body
-    //- header component
-    include include/header
++page({ title: 'كل منتجات DXN بأسعار بلدك | طريق الصحة', description: 'كل منتجات DXN عند طريق الصحة: 51 منتجاً في أربعة أقسام بأسعار بلدك بالدولار. افتح المنتج لترى وصفه وأرسل طلبه برسالة واتساب جاهزة.', current: 'products', bar: false, bodyClass: 'page-operate' })
 
-    //- page content component
-    include pages/index
-    
-    //- footer component
-    include include/footer
+  section.section.catalogue(aria-labelledby="catalogue-h")
+    .wrap
+      .catalogue__head
+        div
+          h1#catalogue-h(data-catalogue-title) كل منتجات DXN
+          p.catalogue__count
+            span(data-count)= products.length
+            |
+            span(data-count-word) منتجاً
+            |  بأسعار
+            |
+            img.price__flag(src='img/flags/' + country.flag alt="" width="20" height="14" data-country-flag)
+            |
+            span(data-country-name)= country.name
+            |  بالدولار
+        .view-toggle(role="group" aria-label="طريقة العرض")
+          button(type="button" data-view="grid" aria-pressed="true" aria-label="عرض شبكي")
+            +icon('grid')
+          button(type="button" data-view="list" aria-pressed="false" aria-label="عرض بالقائمة")
+            +icon('list')
+      nav.legend(aria-label="الأقسام")
+        a.chip(href="index.html" data-filter="all" aria-current="page")
+          span الكل
+          span.chip__n= products.length
+        each c in categories
+          a.chip(href='index.html?category=' + c.id data-filter=c.id)
+            +mark(c.id)
+            span= c.name
+            span.chip__n= c.count
+      .pgrid(data-grid data-view="grid")
+        each p, i in products
+          +product-card(p, { desc: true, order: true, eager: i < 4, h: 'h2' })
+      .bubble.notice(data-empty hidden)
+        p لا منتجات في هذا القسم لبلدك الآن.
+        a.link(href="index.html")
+          | اعرض كل المنتجات
+          svg.m-arrow(viewBox="0 0 12 12" aria-hidden="true")
+            path.m-arrow__stem(d="M1 6h8")
+            path.m-arrow__head(d="M4.5 2.5 8 6l-3.5 3.5")
+      nav.pager(aria-label="صفحات المنتجات" data-pager hidden)
 
-    //- all js files
-    include include/js
+  //- the product thread: opened by a card or by index.html?product=N; Back closes it
+  dialog.pthread(data-pthread aria-labelledby="pt-name")
+    script#catalog-data(type="application/json")!= JSON.stringify(payload).replace(/</g, '\\u003c')
+    .pthread__bar
+      p.thread__from
+        img.thread__avatar(src=site.logo alt="" width="28" height="28")
+        span
+          b= site.name
+          |  · موزع منتجات DXN
+      button.pthread__close(type="button" data-close aria-label="إغلاق المنتج")
+        +icon('close')
+    .pthread__body
+      .bubble.bubble--in.pthread__product
+        img.pthread__img(src='img/products/' + dp.img alt=dp.name width="400" height="350" loading="lazy" data-p="img")
+        .thread__info
+          p.pcard__cat(data-p="cat")
+            +mark(dp.category)
+            span= catById(dp.category).name
+          h2.thread__name#pt-name(data-p="name")= dp.name
+          .pthread__desc(data-p="desc")= cleanText(dp.description)
+          p.thread__price
+            span.price
+              img.price__flag(src='img/flags/' + country.flag alt="" width="20" height="14" data-country-flag)
+              bdi.price__n(dir="ltr" data-p="price")= '$' + dp.price
+              span.visually-hidden
+                | بسعر
+                |
+                span(data-country-name)= country.name
+      .bubble.bubble--out.thread__order
+        p.thread__label رسالة طلبك
+        +order-msg(dp, { 'data-p': 'msg' })
+        span.bubble__meta
+          time(data-now) الآن
+          span.ticks(data-ticks aria-label="لم تُرسل بعد")
+            +icon('check')
+    .thread__composer
+      +qty
+      p.thread__field
+        +icon('link', 'thread__field-ic')
+        span تُفتح الرسالة في واتساب جاهزة للإرسال
+      +order-btn(orderHref(dp), 'thread__send', { 'data-p': 'order' })

@@ -1,6 +1,39 @@
-footer
-  .container
-    p.inline-center Copyright 2020 &copy; 
-      span DNX 
-      | Created By 
-      a(href="https://github.com/salahWD") salahWD
+//- footer.closing.footer--dark with the close--word head row: the h2, one line and the order button, then the name set large, then the links.
+footer.footer.closing.footer--dark.ground-inverse#contact(aria-labelledby="close-h")
+  .wrap
+    .closing__cta.close--word
+      .section-head--split
+        div
+          h2#close-h اختر منتجك، ورسالة الطلب جاهزة
+          p.closing__line اسم المنتج وسعره لبلدك ورابطه في رسالة واحدة إلى موزع طريق الصحة على واتساب.
+        +order-btn(helloHref)
+      p.close__word(aria-hidden="true") طريق الصحة
+    .closing__links
+      .grid
+        .span-4.stack-5.footer__brand
+          a.nav__logo(href="home.html" aria-label=site.name + '، الصفحة الرئيسية')
+            img(src=site.logo alt=site.name width="100" height="100" loading="lazy")
+          p.footer__lede منتجات DXN الطبيعية بأسعار بلدك، والطلب برسالة واتساب.
+        .span-3.start-6.footer__col
+          h4 الأقسام
+          ul(role="list")
+            each c in categories
+              li
+                a(href='index.html?category=' + c.id)= c.name
+        .span-2.footer__col
+          h4 المتجر
+          ul(role="list")
+            li: a(href="index.html") كل المنتجات
+            li: a(href="home.html#how") طريقة الطلب
+            li: a(href="home.html#join") انضم لنا
+        .span-2.footer__col
+          h4 الموزعون
+          ul(role="list")
+            li: a(href="login.html") دخول الموزعين
+            li: a(href="signup.html") حساب موزع جديد
+      .footer__legal
+        span © 2026 طريق الصحة (Health Way). منتجات DXN.
+        span تطوير وإدارة salahWD
+        details.credits
+          summary الصور من موقع طريق الصحة، والأيقونات من Lucide وSimple Icons
+          p صور المنتجات والأقسام من موقع health.happiness2u.com. أيقونات الأقسام والواجهة على نهج Lucide (رخصة ISC)، وشعار واتساب من Simple Icons (CC0)، وهو علامة تجارية لشركة Meta.

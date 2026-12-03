@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T11:54:04.104Z",
+  "title": "Design System: طريق الصحة · DXN webstore",
+  "extensions": {
+    "colorMeta": {
+      "order-green": {
+        "role": "primary",
+        "displayName": "Order Green",
+        "canonical": "#22d063",
+        "oklch": "oklch(75.2% 0.201 149.6)",
+        "tonalRamp": [
+          "#001003",
+          "#012d0f",
+          "#004e1f",
+          "#027130",
+          "#009a44",
+          "#08c55a",
+          "#88e39b",
+          "#d2fbd9"
+        ]
+      },
+      "order-green-hover": {
+        "role": "primary",
+        "displayName": "Order Green, pressed",
+        "canonical": "#1cbd58",
+        "oklch": "oklch(70.0% 0.189 149.4)",
+        "tonalRamp": [
+          "#001003",
+          "#012d0f",
+          "#014e1f",
+          "#047130",
+          "#049a44",
+          "#29c45e",
+          "#8de19e",
+          "#d4fada"
+        ]
+      },
+      "leaf-green": {
+        "role": "secondary",
+        "displayName": "Leaf Green",
+        "canonical": "#17773f",
+        "oklch": "oklch(50.2% 0.122 152.1)",
+        "tonalRamp": [
+          "#001004",
+          "#002d12",
+          "#014e24",
+          "#0a7039",
+          "#3c955b",
+          "#64ba7e",
+          "#a3dab1",
+          "#ddf6e2"
+        ]
+      },
+      "pine-ink": {
+        "role": "neutral",
+        "displayName": "Pine Ink",
+        "canonical": "#0d2018",
+        "oklch": "oklch(22.4% 0.030 164.8)",
+        "tonalRamp": [
+          "#040e09",
+          "#162920",
+          "#31453c",
+          "#4e6359",
+          "#70867c",
+          "#94aba0",
+          "#bfcfc7",
+          "#e9f0ed"
+        ]
+      },
+      "pine-ink-hover": {
+        "role": "neutral",
+        "displayName": "Pine Ink, raised",
+        "canonical": "#1d3a2d",
+        "oklch": "oklch(32.1% 0.043 163.4)",
+        "tonalRamp": [
+          "#020f08",
+          "#0e2a1e",
+          "#2a4739",
+          "#476557",
+          "#698979",
+          "#8dad9d",
+          "#bbd1c5",
+          "#e7f1ec"
+        ]
+      },
+      "sage-paper": {
+        "role": "neutral",
+        "displayName": "Sage Paper",
+        "canonical": "#eef2ec",
+        "oklch": "oklch(95.6% 0.009 134.9)",
+        "tonalRamp": [
+          "#0a0c09",
+          "#222521",
+          "#3e413c",
+          "#5b5f5a",
+          "#7e817c",
+          "#a2a6a0",
+          "#c9cbc7",
+          "#eeefed"
+        ]
+      },
+      "thread-sage": {
+        "role": "neutral",
+        "displayName": "Thread Sage",
+        "canonical": "#e2e9df",
+        "oklch": "oklch(92.6% 0.015 136.1)",
+        "tonalRamp": [
+          "#090c08",
+          "#21261f",
+          "#3c423a",
+          "#5a6057",
+          "#7c8279",
+          "#a0a79e",
+          "#c8ccc6",
+          "#edefec"
+        ]
+      },
+      "bubble-white": {
+        "role": "neutral",
+        "displayName": "Bubble White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "sent-mint": {
+        "role": "neutral",
+        "displayName": "Sent Mint",
+        "canonical": "#dcf5e4",
+        "oklch": "oklch(94.7% 0.035 156.0)",
+        "tonalRamp": [
+          "#040e07",
+          "#16291d",
+          "#314538",
+          "#4e6455",
+          "#708778",
+          "#94ab9c",
+          "#bfcfc4",
+          "#e9f1eb"
+        ]
+      },
+      "mark-mint": {
+        "role": "neutral",
+        "displayName": "Mark Mint",
+        "canonical": "#dcefe2",
+        "oklch": "oklch(93.4% 0.027 156.0)",
+        "tonalRamp": [
+          "#060d08",
+          "#1a281f",
+          "#35443a",
+          "#526257",
+          "#74857a",
+          "#98aa9e",
+          "#c2cec6",
+          "#eaf0ec"
+        ]
+      },
+      "field-wash": {
+        "role": "neutral",
+        "displayName": "Field Wash",
+        "canonical": "#f6f8f5",
+        "oklch": "oklch(97.7% 0.004 134.8)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#232422",
+          "#3f403e",
+          "#5c5e5c",
+          "#7f817e",
+          "#a3a5a2",
+          "#cacbc9",
+          "#eeefee"
+        ]
+      },
+      "moss-muted": {
+        "role": "neutral",
+        "displayName": "Moss Muted",
+        "canonical": "#3d4f45",
+        "oklch": "oklch(40.9% 0.028 160.5)",
+        "tonalRamp": [
+          "#050d09",
+          "#182820",
+          "#33453b",
+          "#506358",
+          "#72867b",
+          "#96aa9f",
+          "#c1cec6",
+          "#eaf0ec"
+        ]
+      },
+      "pending-tick": {
+        "role": "neutral",
+        "displayName": "Pending Tick",
+        "canonical": "#7d8f84",
+        "oklch": "oklch(63.2% 0.026 158.7)",
+        "tonalRamp": [
+          "#060d09",
+          "#19281f",
+          "#34443b",
+          "#516258",
+          "#73857a",
+          "#97aa9f",
+          "#c2cec6",
+          "#eaf0ec"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Surface",
+        "canonical": "#1a2c24",
+        "oklch": "oklch(27.4% 0.028 164.8)",
+        "tonalRamp": [
+          "#050e09",
+          "#172821",
+          "#32453c",
+          "#4f635a",
+          "#71867c",
+          "#95aba0",
+          "#c0cfc7",
+          "#e9f0ed"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted",
+        "canonical": "#a6b5ac",
+        "oklch": "oklch(75.9% 0.021 159.6)",
+        "tonalRamp": [
+          "#070d09",
+          "#1b2720",
+          "#36433c",
+          "#546159",
+          "#76847c",
+          "#9aa9a0",
+          "#c3cdc7",
+          "#ebf0ed"
+        ]
+      },
+      "night-leaf": {
+        "role": "neutral",
+        "displayName": "Night Leaf",
+        "canonical": "#7fdca2",
+        "oklch": "oklch(82.1% 0.122 155.2)",
+        "tonalRamp": [
+          "#000f05",
+          "#002d16",
+          "#024d2a",
+          "#01703f",
+          "#35955f",
+          "#5ebb83",
+          "#a0dbb4",
+          "#dcf7e4"
+        ]
+      },
+      "error-red": {
+        "role": "error",
+        "displayName": "Error Red",
+        "canonical": "color-mix(in oklab, #d92d20 72%, #0d2018)",
+        "tonalRamp": [
+          "#1f0000",
+          "#4b0002",
+          "#7c0208",
+          "#a42c27",
+          "#cd5349",
+          "#f7796c",
+          "#feb5ac",
+          "#ffe9e5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one h1 on each page, at most 15ch wide; Reem Kufi 600, about 66px at 1440 and 37px at 390."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2s in Reem Kufi, balanced across their lines."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Product names in cards and in the order thread (18px on phones)."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The line under a headline, 46 to 58ch, in Moss Muted (18px on phones)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and running text with text-wrap: pretty."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips, field labels and button words (buttons at 600)."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "The \"رسالة طلبك\" label over the order message; timestamps at 12px tabular."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Every price: tabular lining figures, isolated left-to-right, beside the country flag and the dollar sign."
+      }
+    },
+    "shadows": [
+      {
+        "name": "bubble-rest",
+        "value": "0 1px 1px rgb(13 32 24 / .06), 0 8px 20px -14px rgb(13 32 24 / .35)",
+        "purpose": "Every bubble, chip group, view toggle, pager link and menu at rest."
+      },
+      {
+        "name": "lift",
+        "value": "0 2px 2px rgb(13 32 24 / .06), 0 16px 32px -18px rgb(13 32 24 / .45)",
+        "purpose": "A linked card or category tile on hover, with a 2px rise (fine pointers only)."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 3px rgb(23 119 63 / .25)",
+        "purpose": "The leaf-green glow around a focused field, with a pine-ink border."
+      },
+      {
+        "name": "flag-hairline",
+        "value": "0 0 0 1px rgb(13 32 24 / .12)",
+        "purpose": "Keeps white flags visible on white bubbles."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-bubble",
+        "value": "cubic-bezier(.2, .8, .2, 1)",
+        "purpose": "Bubbles growing from their tails, photo zoom, rises."
+      },
+      {
+        "name": "bubble-in",
+        "value": "260ms ease-bubble, scale .96 to 1 from the tail corner",
+        "purpose": "Hero thread bubbles on load, staggered 0 / 120 / 300 / 420ms."
+      },
+      {
+        "name": "dialog-in",
+        "value": "220ms ease-bubble",
+        "purpose": "The product thread dialog opening (the country menu uses 200ms)."
+      },
+      {
+        "name": "typing",
+        "value": "1.1s ease-in-out infinite, dots staggered .15s",
+        "purpose": "Typing dots before the distributor bubble arrives."
+      },
+      {
+        "name": "swap",
+        "value": "160ms ease opacity",
+        "purpose": "Swapping the product inside the thread when a chip is chosen."
+      },
+      {
+        "name": "lift",
+        "value": "200ms ease transform and box-shadow",
+        "purpose": "Card and tile hover lift."
+      },
+      {
+        "name": "photo-zoom",
+        "value": "400ms ease-bubble, scale 1.03",
+        "purpose": "A packshot inside its frame on card hover."
+      },
+      {
+        "name": "control",
+        "value": "150 to 180ms ease",
+        "purpose": "Fields, chips, buttons and toggles changing colour or border."
+      },
+      {
+        "name": "ticks",
+        "value": "300ms ease colour",
+        "purpose": "Ticks turning leaf green once the order is sent."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Entrances, typing dots and lifts are skipped; everything shows at rest."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "639px",
+        "purpose": "max-width: 24px gutters, compact hero thread, 40px chips."
+      },
+      {
+        "name": "small-tablet",
+        "value": "767px"
+      },
+      {
+        "name": "tablet",
+        "value": "1023px",
+        "purpose": "max-width: 48px gutters, stacked hero and auth, two-column grid, collapsed nav."
+      },
+      {
+        "name": "laptop",
+        "value": "1279px",
+        "purpose": "max-width: three-column catalogue grid."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Order Button",
+      "kind": "button",
+      "refersTo": "button-order",
+      "description": "The one filled green: opens WhatsApp with the pre-filled order. Pine-ink label, WhatsApp glyph first.",
+      "html": "<a class=\"ds-btn-order\" href=\"#\" dir=\"rtl\"><svg class=\"ds-ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/></svg><span>اطلب عبر واتساب</span></a>",
+      "css": ".ds-btn-order { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 24px; border-radius: 12px; border: 1px solid transparent; font-family: 'Readex Pro', 'Segoe UI', Tahoma, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0; cursor: pointer; transition: background-color 180ms ease, transform 120ms ease; background: #22d063; color: #0d2018; text-decoration: none; } .ds-btn-order .ds-ic { width: 20px; height: 20px; } .ds-btn-order:hover { background: #1cbd58; } .ds-btn-order:active { transform: scale(.98); } .ds-btn-order:focus-visible { outline: 2px solid #0d2018; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ink Button (form submit)",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Sign-in and sign-up submits: pine ink, because a form is not an order.",
+      "html": "<button class=\"ds-btn-ink\" type=\"button\" dir=\"rtl\">تسجيل الدخول</button>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 24px; border-radius: 12px; border: 1px solid transparent; font-family: 'Readex Pro', 'Segoe UI', Tahoma, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0; cursor: pointer; transition: background-color 180ms ease, transform 120ms ease; background: #0d2018; color: #ffffff; } .ds-btn-ink:hover { background: #1d3a2d; } .ds-btn-ink:active { transform: scale(.98); } .ds-btn-ink:focus-visible { outline: 2px solid #0d2018; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Side actions such as copying the distributor shop link: transparent with a hairline.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\" dir=\"rtl\">انسخ رابط متجرك</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 24px; border-radius: 12px; border: 1px solid transparent; font-family: 'Readex Pro', 'Segoe UI', Tahoma, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0; cursor: pointer; transition: background-color 180ms ease, transform 120ms ease; background: transparent; color: #0d2018; border-color: rgb(13 32 24 / .22); } .ds-btn-secondary:hover { border-color: rgb(13 32 24 / .45); background: #ffffff; } .ds-btn-secondary:active { transform: scale(.98); } .ds-btn-secondary:focus-visible { outline: 2px solid #0d2018; outline-offset: 3px; }"
+    },
+    {
+      "name": "Category Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Quick replies and catalogue filters: bubble radius, mark first, tabular count last; the current one inverts to pine ink.",
+      "html": "<div class=\"ds-chips\" dir=\"rtl\"><a class=\"ds-chip\" href=\"#\" aria-current=\"page\"><span>الكل</span><span class=\"ds-chip__n\">51</span></a><a class=\"ds-chip\" href=\"#\"><span class=\"ds-mark\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 2v2M14 2v2M6 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/></svg></span><span>مشروبات وأغذية</span><span class=\"ds-chip__n\">19</span></a></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 16px; border: 1px solid rgb(13 32 24 / .14); background: #ffffff; color: #0d2018; font-family: 'Readex Pro', 'Segoe UI', Tahoma, sans-serif; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: border-color 180ms ease, transform 180ms ease; } .ds-chip:hover { border-color: rgb(13 32 24 / .3); transform: translateY(-1px); } .ds-chip:active { transform: scale(.98); } .ds-chip:focus-visible { outline: 2px solid #0d2018; outline-offset: 3px; } .ds-chip[aria-current=\"page\"] { background: #0d2018; color: #ffffff; border-color: #0d2018; } .ds-chip__n { font-variant-numeric: tabular-nums; font-size: 13px; color: #3d4f45; } .ds-chip[aria-current=\"page\"] .ds-chip__n { color: #b9cdbf; } .ds-chip .ds-mark { width: 24px; height: 24px; border-radius: 7px; } .ds-mark { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 8px; background: #dcefe2; color: #17773f; } .ds-mark svg { width: 16px; height: 16px; }"
+    },
+    {
+      "name": "Product Card (incoming bubble)",
+      "kind": "card",
+      "refersTo": "bubble-in",
+      "description": "A product as the distributor sends it: packshot whole on white, category mark, name, flagged price, order button. Lifts 2px on hover.",
+      "html": "<article class=\"ds-pcard\" dir=\"rtl\"><div class=\"ds-pcard__media\" aria-hidden=\"true\"></div><div class=\"ds-pcard__body\"><p class=\"ds-pcard__cat\"><span class=\"ds-mark\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 2v2M14 2v2M6 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/></svg></span><span>مشروبات وأغذية</span></p><h3 class=\"ds-pcard__name\">شاي لينجزي</h3><p class=\"ds-price\"><span class=\"ds-flag\" aria-hidden=\"true\"></span><bdi dir=\"ltr\">$18</bdi></p><a class=\"ds-btn-order ds-btn-order--sm\" href=\"#\"><svg class=\"ds-ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/></svg><span>اطلب</span></a></div></article>",
+      "css": ".ds-pcard { display: flex; flex-direction: column; width: 240px; padding: 6px; border-radius: 16px; background: #ffffff; color: #0d2018; font-family: 'Readex Pro', 'Segoe UI', Tahoma, sans-serif; box-shadow: 0 1px 1px rgb(13 32 24 / .06), 0 8px 20px -14px rgb(13 32 24 / .35); transition: transform 200ms ease, box-shadow 200ms ease; } .ds-pcard:hover { transform: translateY(-2px); box-shadow: 0 2px 2px rgb(13 32 24 / .06), 0 16px 32px -18px rgb(13 32 24 / .45); } .ds-pcard__media { aspect-ratio: 8 / 7; border-radius: 12px; background: #eef2ec; } .ds-pcard__body { display: flex; flex-direction: column; gap: 8px; padding: 12px 10px 10px; } .ds-pcard__cat { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 500; color: #3d4f45; } .ds-pcard__name { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.45; letter-spacing: 0; } .ds-price { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; } .ds-price bdi { font-variant-numeric: tabular-nums lining-nums; font-size: 1.12em; } .ds-flag { width: 20px; height: 14px; border-radius: 3px; background: linear-gradient(#ed1c24 0 25%, #ffffff 25% 75%, #ed1c24 75%); box-shadow: 0 0 0 1px rgb(13 32 24 / .12); } .ds-btn-order { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 12px; background: #22d063; color: #0d2018; font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color 180ms ease, transform 120ms ease; } .ds-btn-order .ds-ic { width: 17px; height: 17px; } .ds-btn-order:hover { background: #1cbd58; } .ds-btn-order:active { transform: scale(.98); } .ds-btn-order:focus-visible { outline: 2px solid #0d2018; outline-offset: 3px; } .ds-mark { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 8px; background: #dcefe2; color: #17773f; } .ds-mark svg { width: 16px; height: 16px; }"
+    },
+    {
+      "name": "Order Message (outgoing bubble)",
+      "kind": "custom",
+      "refersTo": "bubble-out",
+      "description": "The order as it will be sent: Sent Mint, tail on the end side, the real message, \"الآن\" and ticks that turn leaf green once sent.",
+      "html": "<div class=\"ds-out\" dir=\"rtl\"><p class=\"ds-out__label\">رسالة طلبك</p><p class=\"ds-out__msg\">مرحبا اريد أن أطلب: شاي لينجزي<br>السعر: 18 دولار<br>شكرا جزيلا</p><span class=\"ds-out__meta\"><time>الآن</time><span class=\"ds-ticks\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/></svg></span></span></div>",
+      "css": ".ds-out { position: relative; max-width: 320px; margin-inline-end: 7px; padding: 10px 14px 8px; border-radius: 16px; border-start-end-radius: 4px; background: #dcf5e4; color: #0d2018; font-family: 'Readex Pro', 'Segoe UI', Tahoma, sans-serif; box-shadow: 0 1px 1px rgb(13 32 24 / .06), 0 8px 20px -14px rgb(13 32 24 / .35); } .ds-out::before { content: \"\"; position: absolute; top: 0; inset-inline-end: -7px; width: 7px; height: 12px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); } .ds-out__label { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #17773f; } .ds-out__msg { margin: 0; font-size: 15px; line-height: 1.7; } .ds-out__meta { display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 4px; font-size: 12px; color: #3d4f45; font-variant-numeric: tabular-nums; } .ds-ticks { display: inline-flex; color: #7d8f84; transition: color 300ms ease; } .ds-ticks svg { width: 16px; height: 16px; } .ds-out:hover .ds-ticks { color: #17773f; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Sign-in and sign-up fields: visible label, field wash at rest, white with a pine border and leaf glow on focus, error text below.",
+      "html": "<div class=\"ds-field\" dir=\"rtl\"><label for=\"ds-u\">اسم المستخدم</label><input id=\"ds-u\" type=\"text\" placeholder=\"مثلاً salah\" aria-invalid=\"false\"><p class=\"ds-field__error\" hidden>اكتب اسم المستخدم.</p></div>",
+      "css": ".ds-field { display: grid; gap: 6px; width: 320px; font-family: 'Readex Pro', 'Segoe UI', Tahoma, sans-serif; } .ds-field label { font-size: 15px; font-weight: 500; color: #0d2018; } .ds-field input { height: 52px; padding: 0 12px; border-radius: 12px; border: 1px solid rgb(13 32 24 / .22); background: #f6f8f5; color: #0d2018; font: inherit; font-size: 17px; transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease; } .ds-field input::placeholder { color: #5f7066; } .ds-field input:hover { border-color: rgb(13 32 24 / .4); } .ds-field input:focus { outline: none; background: #ffffff; border-color: #0d2018; box-shadow: 0 0 0 3px rgb(23 119 63 / .25); } .ds-field input[aria-invalid=\"true\"] { border-color: color-mix(in oklab, #d92d20 72%, #0d2018); } .ds-field__error { margin: 0; font-size: 14px; font-weight: 500; color: color-mix(in oklab, #d92d20 72%, #0d2018); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The order is a message",
+    "overview": "The store is set out as a WhatsApp conversation between a DXN distributor and a shopper. Products come in as incoming bubbles from the distributor. The shopper's order is the outgoing pale-mint bubble, already written. One filled green button sends it. Shoppers here order by chat, not by cart, so the page uses a form they already know. The visual system follows from that: the message bubble is the only container, the chat's small signs (typing dots, timestamps, ticks) show state, and green belongs to the act of sending.\n\nThe world is calm, close to paper, and Arabic first. Type and the logo sit on a pale sage ground (sage paper). Text is a deep pine ink, and a slightly deeper sage (thread sage) sits behind drawn conversations. The home page persuades: one hero thread, then one or two screens per section. The catalogue is a working list: a dense grid with filter chips and a product thread that opens over it. Both use the same bubble, the same three greens and the same type, so the shop reads as one conversation from start to finish.\n\nThe client set two limits, and they define this world. Colour is green only: a reference to ordering on WhatsApp, with no second accent hue and never violet. The logo is used exactly as supplied and is only resized.",
+    "keyCharacteristics": [
+      "One container, the message bubble: a 16px radius with one 4px tail corner.",
+      "Three greens with separate jobs: order green fills the send button, leaf green marks things, pine ink carries text.",
+      "Arabic display type in Playpen Sans Arabic, a warm hand-written face, over Readex Pro text, never letter-spaced.",
+      "Prices always appear with the country flag and the dollar sign, in tabular lining figures.",
+      "Right-to-left throughout, built with logical properties so tails, menus and arrows mirror.",
+      "Motion borrowed from chat: typing dots, bubbles growing from their tails, ticks that turn green when a message is sent."
+    ],
+    "rules": [
+      {
+        "name": "The Green Means Send Rule",
+        "body": "Order Green fills only controls that open WhatsApp with an order or a greeting. Links, focus rings, selection, form submits, active chips and decoration never use it. On sage paper it measures 1.9:1, so it never carries text either.",
+        "section": "colors"
+      },
+      {
+        "name": "The Only Green Rule",
+        "body": "Every colour on the site is a green or a green-tinted neutral. Do not add a second accent hue, and never use violet. Error Red is the only exception, and it appears only on a form field that needs fixing.",
+        "section": "colors"
+      },
+      {
+        "name": "The Muted Floor Rule",
+        "body": "The lightest grey allowed for text is Moss Muted. Anything paler is reserved for signs (ticks, dots, borders).",
+        "section": "colors"
+      },
+      {
+        "name": "The No Tracking Rule",
+        "body": "Arabic is never letter-spaced, because spacing breaks the joins between letters. `letter-spacing: 0` is enforced across the whole document.",
+        "section": "typography"
+      },
+      {
+        "name": "The Price Travels Together Rule",
+        "body": "A price never appears bare. The country flag (20×14, 3px radius, 1px hairline) and the dollar sign come with the number, in tabular lining figures, isolated as left-to-right with `<bdi dir=\"ltr\">` inside the Arabic line.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mirror Rule",
+        "body": "Write positions in logical properties (`inset-inline-start`, `margin-inline-end`, `border-start-end-radius`), never left/right, so tails, menus and arrows mirror with the reading direction. Latin text and numbers are isolated with `dir=\"ltr\"`.",
+        "section": "layout"
+      },
+      {
+        "name": "The Lift Is a Promise Rule",
+        "body": "Only things that open something lift on hover (cards, tiles and chips, 2px for cards and 1px for chips). Static bubbles keep the resting shadow. Hover lift applies only on fine pointers.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Bubble Rule",
+        "body": "Every container is the bubble. Don't introduce a second card radius, a square card or a pill-shaped container. A tail appears only on a bubble that speaks: product, order, notice or form.",
+        "section": "shapes"
+      },
+      {
+        "name": "The One Label Size Rule",
+        "body": "Every button's words are 15px at every width. Button sizes differ only in height, so a page never shows the same action in two type sizes.",
+        "section": "components"
+      },
+      {
+        "name": "The One Mark per Category Rule",
+        "body": "The icon shape identifies the category, and the colour always stays green. A category never gets its own hue.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do fill the order button with Order Green (#22d063) and a Pine Ink label, with the WhatsApp glyph before the words.",
+      "Do show the order as the message that will be sent: an outgoing Sent Mint bubble with the real pre-filled text, \"الآن\" and ticks.",
+      "Do build every card, tile, chip, notice and form from the bubble (16px, 4px tail corner).",
+      "Do write layout in logical properties and isolate numbers and Latin text with `dir=\"ltr\"`.",
+      "Do keep text at Moss Muted (#3d4f45) or darker, and keep touch targets 44px tall by default (40px for card buttons and the compact phone hero chips, never less).",
+      "Do use the client's logo exactly as supplied, changing only its height (48 / 40 / 56px).",
+      "Do show packshots whole, with `object-fit: contain` on white, and lazy-load all but the first four."
+    ],
+    "donts": [
+      "Don't use Order Green for links, focus rings, form submits, the selected chip, backgrounds or decoration.",
+      "Don't add a second accent hue, and never violet. The palette is green only.",
+      "Don't letter-space Arabic or use tracked, uppercase-style label treatments.",
+      "Don't show a price without its country flag and dollar sign, or in proportional figures.",
+      "Don't add a second card radius, a square card or a bordered card. The bubble is the only container.",
+      "Don't recolour, redraw or replace the logo.",
+      "Don't use emoji or drawn pictures as interface icons. Icons come from the line-icon sprite (`include/icons.svg`)."
+    ]
+  }
+}

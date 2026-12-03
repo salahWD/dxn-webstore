@@ -1,0 +1,28 @@
+include include/layout
+
++page({ title: 'أقسام منتجات DXN | طريق الصحة', description: 'أربعة أقسام من منتجات DXN: مشروبات وأغذية، مكملات غذائية، عناية شخصية ومستحضرات تجميلية، بأسعار بلدك بالدولار وطلب برسالة واتساب.', current: 'categories', bar: false, bodyClass: 'page-operate' })
+
+  section.section.catalogue.catalogue--cats(aria-labelledby="cats-h")
+    .wrap
+      .catalogue__head
+        div
+          h1#cats-h أقسام المنتجات
+          p.catalogue__count
+            span= products.length
+            |  منتجاً في أربعة أقسام، بأسعار
+            |
+            img.price__flag(src='img/flags/' + country.flag alt="" width="20" height="14" data-country-flag)
+            |
+            span(data-country-name)= country.name
+            |  بالدولار
+      ul.cats.cats--page(role="list")
+        each c in categories
+          li
+            a.cat-tile.bubble(href='index.html?category=' + c.id)
+              span.cat-tile__photo
+                img(src='img/categories/' + catPhoto[c.id] + '.webp' alt=catAlt[c.id] width="720" height="900" loading=c.id < 3 ? 'eager' : 'lazy' decoding="async")
+              span.cat-tile__text
+                span.cat-tile__name
+                  +mark(c.id)
+                  span= c.name
+                span.cat-tile__count= countLabel(c.count)

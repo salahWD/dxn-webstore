@@ -1,0 +1,128 @@
+// Product cards (every page), the catalogue (Operate: all products, a category), its pager and the product thread.
+
+// ---------------------------------------------------------------- the product card: an incoming bubble
+.pcard { display: flex; flex-direction: column; padding: 6px; min-width: 0; transition: transform 200ms ease, box-shadow 200ms ease; }
+.pcard__media { display: block; position: relative; overflow: hidden; border-radius: calc(var(--r-bubble) - 5px); background: #ffffff; aspect-ratio: 8 / 7; }
+.pcard__media img { width: 100%; height: 100%; object-fit: contain; transition: scale 400ms cubic-bezier(.2, .8, .2, 1); }
+.pcard__body { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-3) var(--s-3) var(--s-3); flex: 1 1 auto; }
+.pcard__name { font: 600 var(--t-lead)/1.45 var(--font-text); color: var(--p-ink); }
+.pcard__name a { display: block; color: inherit; padding-block: 6px; margin-block: -6px; }
+.pcard__name a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.pcard { position: relative; }
+.pcard__foot .btn { position: relative; z-index: 1; }
+.pcard__desc { font-size: 14px; line-height: 1.65; color: var(--p-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+// the price at one spot on every card: the foot, on the start line
+.pcard__foot { margin-top: auto; padding-top: var(--s-2); display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
+.pcard__foot .price { font-size: var(--t-lead); }
+@media (hover: hover) and (pointer: fine) {
+  .pcard:hover { transform: translateY(-2px); box-shadow: 0 2px 2px rgb(13 32 24 / .06), 0 16px 32px -18px rgb(13 32 24 / .45); }
+  .pcard:hover .pcard__media img { scale: 1.03; }
+}
+.pcard:focus-within { box-shadow: 0 0 0 2px var(--p-ink), var(--bubble-shadow); }
+.ground-inverse .pcard:focus-within { box-shadow: 0 0 0 2px #ffffff; }
+
+// ---------------------------------------------------------------- the catalogue page (a long page of work, not screens)
+main > .section.catalogue { height: auto; min-height: 100svh; padding-top: calc(var(--nav) + var(--s-8)); padding-bottom: var(--s-9); }
+.catalogue__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
+.catalogue__head h1 { font-size: clamp(36px, 2.6vw + 20px, 56px); font-weight: 600; }
+.catalogue__count { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: var(--s-3); font-size: var(--t-lead); color: var(--p-muted); }
+.catalogue__count [data-count] { font-variant-numeric: tabular-nums; color: var(--p-ink); font-weight: 600; }
+.view-toggle { display: inline-flex; padding: 4px; gap: 4px; border-radius: var(--r-bubble); background: var(--bubble-in); box-shadow: var(--bubble-shadow); }
+.view-toggle button { display: grid; place-items: center; width: 44px; height: 40px; border: 0; border-radius: 12px; background: none; color: var(--p-muted); cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
+.view-toggle button:hover { color: var(--p-ink); background: #eef2ec; }
+.view-toggle button[aria-pressed="true"] { background: var(--p-ink); color: #ffffff; }
+// the legend: the four codes at the catalogue's head, the current one lit
+.legend { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-block: var(--s-6) var(--s-6); }
+@media (max-width: 639px) {
+  .legend { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); }
+  .legend::-webkit-scrollbar { display: none; }
+  .view-toggle { display: none; }
+}
+
+.pgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); }
+@media (max-width: 1279px) { .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1023px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-3); } }
+.pgrid .pcard[hidden] { display: none; }
+@media (max-width: 639px) {
+  .pcard__body { padding: var(--s-2) var(--s-2) var(--s-2); gap: 6px; }
+  .pcard__name { font-size: 15px; }
+  .pcard__desc { display: none; }
+  .pcard__cat { font-size: 12px; gap: 6px; }
+  .pcard__cat .mark-cat { width: 22px; height: 22px; }
+  .pcard__foot { flex-direction: column; align-items: stretch; gap: var(--s-2); }
+  .pcard__foot .btn { width: 100%; justify-content: center; padding-inline: 8px; }
+  .pcard__foot .price { font-size: 16px; }
+}
+// the card's order words: the verb always, "عبر واتساب" only where it fits (the glyph says WhatsApp, the link keeps every word)
+.pcard__foot { container-type: inline-size; }
+@container (max-width: 170px) {
+  .pcard__foot .btn__via { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+// the list view: one row a product, the description readable
+.pgrid[data-view="list"] { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); max-width: 1040px; }
+.pgrid[data-view="list"] .pcard { flex-direction: row; align-items: stretch; gap: var(--s-4); }
+.pgrid[data-view="list"] .pcard__media { width: 200px; flex: none; }
+.pgrid[data-view="list"] .pcard__body { padding: var(--s-3) var(--s-2) var(--s-3) var(--s-4); }
+.pgrid[data-view="list"] .pcard__desc { -webkit-line-clamp: 3; max-width: 70ch; }
+
+.notice { padding: var(--s-5) var(--s-6); display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; margin-top: var(--s-5); }
+.notice[hidden] { display: none; }
+
+// the pager: the page you are on is lit
+.pager { display: flex; justify-content: center; gap: var(--s-2); margin-top: var(--s-8); flex-wrap: wrap; }
+.pager[hidden] { display: none; }
+.pager a, .pager span { display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding-inline: var(--s-3); border-radius: var(--r-bubble);
+  background: var(--bubble-in); color: var(--p-ink); font-weight: 600; font-variant-numeric: tabular-nums; box-shadow: var(--bubble-shadow); transition: background-color 150ms ease; }
+.pager a:hover { background: #ffffff; outline: 1px solid rgb(13 32 24 / .2); }
+.pager [aria-current="page"] { background: var(--p-ink); color: #ffffff; }
+.pager .pager__step { gap: 6px; display: inline-flex; align-items: center; }
+.pager .pager__step .ic { width: 18px; height: 18px; }
+.pager [aria-disabled="true"] { opacity: .4; pointer-events: none; box-shadow: none; }
+
+// the categories page: four larger tiles
+.cats--page { margin-top: var(--s-7); }
+.cats--page .cat-tile__photo { max-height: none; }
+
+// ---------------------------------------------------------------- the product thread (a dialog: Back closes it)
+.pthread {
+  width: min(920px, calc(100vw - 32px)); max-height: min(860px, calc(100svh - 48px)); padding: 0; border: 0; border-radius: var(--r-lg);
+  background: var(--thread); color: var(--p-ink); box-shadow: 0 30px 80px -30px rgb(13 32 24 / .6); overflow: hidden;
+  display: none; flex-direction: column;
+}
+.pthread[open] { display: flex; }
+.pthread::backdrop { background: rgb(13 32 24 / .55); }
+@media (prefers-reduced-motion: no-preference) {
+  .pthread[open] { animation: bubble-in 220ms cubic-bezier(.2, .8, .2, 1) both; transform-origin: 50% 40%; }
+  .pthread[open]::backdrop { animation: fade 220ms ease both; }
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.pthread__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--s-5); background: var(--p-surface); border-bottom: 1px solid rgb(13 32 24 / .08); }
+.pthread__close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; color: var(--p-ink); cursor: pointer; }
+.pthread__close:hover { background: #eef2ec; }
+// a signed-in distributor (PHP): copy the store link, beside the close button
+.pthread__share { margin-inline-start: auto; gap: 6px; }
+.pthread__share .ic { width: 16px; height: 16px; }
+@media (max-width: 639px) { .pthread__bar:has(.pthread__share) .thread__from > span { display: none; } }
+.pthread__body { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-5) var(--s-6); overflow-y: auto; flex: 1 1 auto; overscroll-behavior: contain; }
+.pthread__product { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: var(--s-5); padding: 8px; padding-inline-end: var(--s-5); align-self: flex-start; width: 100%; }
+.pthread__img { width: 100%; height: auto; aspect-ratio: 8 / 7; object-fit: contain; border-radius: calc(var(--r-bubble) - 6px); background: #ffffff; }
+.pthread__product .thread__info { padding-block: var(--s-4); }
+.pthread__product .thread__name { font-size: clamp(22px, 1.6vw + 12px, 30px); }
+.pthread__desc { white-space: pre-line; font-size: 15px; line-height: 1.75; color: var(--p-muted); max-height: 260px; overflow-y: auto; }
+.pthread__desc:empty { display: none; }
+.pthread .thread__order { align-self: flex-end; }
+.pthread > .thread__composer { margin: 0 var(--s-6) var(--s-5); }
+@media (max-width: 767px) {
+  .pthread { width: 100vw; max-width: 100vw; height: 100svh; max-height: 100svh; border-radius: 0; }
+  .pthread__product { grid-template-columns: minmax(0, 1fr); }
+  .pthread__body { padding: var(--s-4); }
+  .pthread__desc { max-height: none; }
+  .pthread > .thread__composer { margin: 0 var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom)); }
+  .pthread__bar { padding: var(--s-2) var(--s-4); }
+}
+@media (max-width: 639px) {
+  .pthread .thread__field { display: none; }
+  .pthread > .thread__composer { padding: 6px; }
+  .pthread .thread__send { flex: 1 1 auto; justify-content: center; }
+}
+body:has(.pthread[open]) { overflow: hidden; }

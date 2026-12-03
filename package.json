@@ -4,6 +4,12 @@
   "description": "",
   "main": "gulpfile.js",
   "scripts": {
+    "build": "npm run build:css && npm run build:html && npm run build:js && npm run build:icons",
+    "build:css": "npx --yes sass@1.77.8 front/main.scss dist/css/main.css --no-source-map --style=compressed",
+    "build:html": "npx --yes pug-cli@1.0.0-alpha6 front/home.pug front/index.pug front/category.pug front/login.pug front/signup.pug -o dist -O front/data/catalog.json",
+    "build:js": "node -e \"require('fs').copyFileSync('front/js/store.js', 'dist/js/store.js')\"",
+    "build:icons": "node front/sprite.mjs",
+    "serve": "php -S 127.0.0.1:8000 -t dist",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",

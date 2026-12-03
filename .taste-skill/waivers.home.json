@@ -1,0 +1,27 @@
+[
+  {
+    "check": "product-shown",
+    "target": "img.thread__img",
+    "reason": "The client chose the direction 'The order is a message': the hero shows the product as the distributor's chat bubble beside the order message it writes, so the thread, not one pack shot, is the hero's picture."
+  },
+  {
+    "check": "phone-number",
+    "target": "nav__actions > a.btn.btn--primary",
+    "reason": "Every order on this store is a wa.me message to the client's own WhatsApp number, published on health.happiness2u.com; it is the shop's real order line, not an invented contact."
+  },
+  {
+    "check": "card-layout",
+    "target": "div.picks.fill \"مشروبات وأغذية شاي لينجزي يتميز",
+    "reason": "These are four product cards in a shop (photo, category, name, price), one per category; product listings are drawn one way on purpose so prices and names line up, the same card as the full catalogue."
+  },
+  {
+    "check": "cut-text",
+    "target": "button.chip:nth-of-type(2)",
+    "reason": "On a phone the four product chips sit in one sideways-scrolling row (the standard chip row); the next chip showing cut at the edge is the cue that the row scrolls."
+  },
+  {
+    "check": "no-visual",
+    "target": "section.hero.hero--product",
+    "reason": "The hero's visual is the live chat thread (the product bubble, the order message and its send button), an HTML mock of the order the client chose as the direction; the checker counts only images, so it reads the mock as text."
+  }
+]

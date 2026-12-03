@@ -1,0 +1,11 @@
+{
+ "page": "dist/index.html",
+ "url": null,
+ "root": "dist",
+ "kind": "product",
+ "category": "DXN natural health products",
+ "primary": "اطلب عبر واتساب",
+ "rounds": 3,
+ "start": "2026-12-03T11:17:34.888Z",
+ "by": "gate.mjs --start"
+}

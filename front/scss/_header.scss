@@ -1,26 +1,70 @@
-header {
-  margin: 0;
-  width: 100%;
-  z-index: 9;
-  display: flex;
-  position: fixed;
-  padding: 1rem 2rem;
-  justify-content: space-between;
-  background: rgb(255, 255, 255);
-  box-shadow: 0 0 1rem #ccc;
+// The header (nav-split): the client's logo (unchanged, only sized) in the middle, the country and the order button at the end.
 
-  .pages {
-    display: flex;
-    align-items: center;
+.nav__logo img { width: auto; height: 48px; }
+.footer .nav__logo img { height: 56px; }
+@media (max-width: 1023px) { .nav__logo img { height: 40px; } }
+.nav__link { font-size: 16px; }
+.nav__actions { gap: var(--s-3); }
+.nav__actions .btn--order .ic--wa { width: 18px; height: 18px; }
 
-    a {
-      color: #222;
-      text-decoration: none;
-    }
+// the category panel: four category cards with their code
+.menu-card .panel { --p-h: 150px; position: relative; overflow: hidden; background: #f6f6f6; }
+.menu-card .panel .frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: scale 400ms var(--ease, ease); }
+.menu-card:hover .panel .frame__img { scale: 1.03; }
+.menu-card__title { display: flex; align-items: center; gap: var(--s-2); font-weight: 600; }
+.nav.is-open .menu-card__title .mark-cat { width: 22px; height: 22px; }
 
-    .list-item {
-      letter-spacing: 1px;
-      padding: 0.5rem 1rem;
-    }
-  }
+// the country: where the prices come from, always lit
+.country { position: relative; }
+.country__btn {
+  display: inline-flex; align-items: center; gap: var(--s-2); height: 44px; padding-inline: var(--s-3); border-radius: var(--r-btn);
+  border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: 500 15px/1 var(--font-text);
+  cursor: pointer; list-style: none; transition: background-color 180ms ease, border-color 180ms ease;
 }
+.country__btn::-webkit-details-marker { display: none; }
+.country__btn:hover { border-color: rgb(13 32 24 / .38); }
+.country__btn img { width: 24px; height: 16px; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px rgb(13 32 24 / .12); }
+.country__chev { width: 16px; height: 16px; opacity: .65; transition: transform 200ms ease; }
+.country[open] .country__chev { transform: rotate(180deg); }
+.country__menu {
+  position: absolute; top: calc(100% + 10px); inset-inline-end: 0; z-index: 60; width: 248px; padding: var(--s-2);
+  background: var(--bubble-in); color: var(--p-ink); border-radius: var(--r-bubble); border-start-end-radius: var(--r-tail);
+  box-shadow: 0 1px 2px rgb(13 32 24 / .08), 0 18px 40px -18px rgb(13 32 24 / .45);
+}
+.country__head { padding: var(--s-2) var(--s-3) var(--s-2); font-size: 13px; color: var(--p-muted); }
+.country__opt {
+  display: grid; grid-template-columns: 24px 1fr 18px; align-items: center; gap: var(--s-3); min-height: 44px; padding-inline: var(--s-3);
+  border-radius: 10px; font-weight: 500; transition: background-color 150ms ease;
+}
+.country__opt img { width: 24px; height: 16px; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px rgb(13 32 24 / .12); }
+.country__opt:hover { background: #eef2ec; }
+.country__tick { width: 18px; height: 18px; color: var(--p-accent); opacity: 0; stroke-width: 2.2; }
+.country__opt[aria-current="true"] { background: #e3f2e8; }
+.country__opt[aria-current="true"] .country__tick { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .country[open] .country__menu { animation: bubble-in 200ms cubic-bezier(.2, .8, .2, 1) both; transform-origin: top left; }
+}
+@keyframes bubble-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+
+// tablet and phone: the country stays in the bar (the prices depend on it), only its flag on a phone
+@media (max-width: 1023px) {
+  .nav:not(.is-open) .nav__actions { display: flex; }
+  .nav:not(.is-open) .nav__actions > .country { display: block; }
+  .nav.is-open .nav__actions > .country { display: none; }
+  .country__menu { position: fixed; top: calc(var(--nav) + 8px); inset-inline-end: var(--gut); }
+}
+@media (max-width: 639px) {
+  :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__actions { display: flex; margin-left: 0; margin-right: auto; }
+  :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__actions > .btn--primary { display: none; }
+  :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__actions + .nav__toggle { margin-right: 0; }
+  .country__btn { padding-inline: 10px; }
+  .country__btn > span { display: none; }
+  .nav:not(.is-open) .nav__actions .btn--order { padding-inline: var(--s-3); font-size: 15px; }
+}
+// a narrow phone with no action bar: the header's order button keeps its glyph and gives its words to screen readers
+@media (max-width: 479px) {
+  .nav:not(.is-open) .nav__actions .btn--order { position: relative; width: 44px; padding-inline: 0; justify-content: center; }
+  .nav:not(.is-open) .nav__actions .btn--order > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+// the phone's action bar keeps the order green
+.actionbar .btn--order { height: 52px; font-size: 15px; }

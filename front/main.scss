@@ -1,7 +1,10 @@
-@import "./scss/reset";
-@import "./scss/header";
-@import "./scss/content";
-@import "./scss/home";
-@import "./scss/login";
-@import "./scss/footer";
-@import "./scss/ar";
+// Health Way (طريق الصحة) store: page CSS on top of the taste kit (dist/kit, loaded first and never edited).
+// Build: npm run build:css  (sass 1.77.8: front/main.scss -> dist/css/main.css)
+@use "scss/fonts";
+@use "scss/tokens";
+@use "scss/world";
+@use "scss/header";
+@use "scss/home";
+@use "scss/catalogue";
+@use "scss/forms";
+@use "scss/footer";

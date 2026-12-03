@@ -1,0 +1,86 @@
+// The palette, the type and the right-to-left repairs the kit (dist/kit, unmodified) needs.
+// World: "The order is a message" (.impeccable/surfaces/front-pages-home-pug.md).
+// #22d063 is the colour of ordering on WhatsApp and nothing else; every other colour is free.
+
+:root {
+  // palette (start.mjs brand, then the order green moved off the links and the focus ring: on #eef2ec it is 1.9:1)
+  --p-bg: #eef2ec; --p-surface: #ffffff; --p-ink: #0d2018; --p-muted: #3d4f45;
+  --p-accent: #17773f; --p-accent-ink: #ffffff; --p-action: #0d2018; --p-action-ink: #eef2ec;
+  --p-inv-bg: #0d2018; --p-inv-surface: #1a2c24; --p-inv-ink: #eef2ec; --p-inv-muted: #a6b5ac;
+  --p-inv-accent: #7fdca2; --p-inv-accent-ink: #0d2018; --p-inv-action: #eef2ec; --p-inv-action-ink: #0d2018;
+  // the lit ground behind drawn windows (pinned-chapters visuals): the thread, one step deeper than the page
+  --ground-bg: #e2e9df; --ground-surface: #f4f7f2; --ground-ink: #0d2018; --ground-muted: #3d4f45; --ground-accent: #17773f;
+
+  // type: Playpen Sans Arabic headlines (a handwritten note), Readex Pro text. Arabic is never tracked (letter-spacing breaks the joins).
+  --font-display: "Playpen Sans Arabic", "Readex Pro", "Segoe UI", Tahoma, sans-serif;
+  --font-text: "Readex Pro", "Segoe UI", Tahoma, sans-serif;
+  --display-weight: 600; --display-tracking: 0; --display-tracking-xl: 0; --ly-scale: .92;
+  --t-body: 17px;
+
+  // the world's own tokens
+  --order: #22d063; --order-ink: #0d2018; --order-hover: #1cbd58;
+  --bubble-in: #ffffff; --bubble-out: #dcf5e4;
+  --thread: #e2e9df;
+  --tick: #17773f;
+  --r-bubble: 16px; --r-tail: 4px; --tail: 7px;
+  --r-btn: 12px; --r-sm: 12px;
+  --bubble-shadow: 0 1px 1px rgb(13 32 24 / .06), 0 8px 20px -14px rgb(13 32 24 / .35);
+}
+html[data-radius="soft"] { --r-btn: 12px; --r-sm: 12px; --r-md: 16px; --r-lg: 22px; }
+
+html[lang="ar"] body * { letter-spacing: 0 !important; }
+html[lang="ar"] { font-family: var(--font-text); }
+html[lang="ar"] :is(h1, h2, h3, h4) { line-height: 1.32; text-wrap: balance; hyphens: manual; }
+html[lang="ar"] h1 { line-height: 1.24; }
+html[lang="ar"] body { line-height: 1.7; }
+html[lang="ar"] p { text-wrap: pretty; }
+bdi[dir="ltr"], [dir="ltr"] { unicode-bidi: isolate; }
+
+// browser surfaces carry the palette
+::selection { background: var(--bubble-out); color: var(--p-ink); }
+.ground-inverse ::selection, .footer--dark ::selection { background: #2b5a43; color: #ffffff; }
+html { caret-color: var(--p-accent); scrollbar-color: #9fb3a6 var(--p-bg); accent-color: var(--p-accent); }
+:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; border-radius: 6px; }
+a { text-underline-offset: 4px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.ic--wa { fill: currentColor; stroke: none; }
+
+// ---------------------------------------------------------------- RTL repairs for the kit (it is written left to right)
+html[dir="rtl"] {
+  // the nav underline draws from the start (right) and leaves to the end
+  .nav__link::before { transform-origin: left; }
+  .nav__link:hover::before, .nav__link:focus-visible::before,
+  .nav__item:hover > .nav__link::before, .nav__item:focus-within > .nav__link::before { transform-origin: right; }
+  // arrows point to the reading direction
+  .m-arrow { transform: scaleX(-1); margin-right: 0; margin-left: -2px; }
+  .link::after { content: none; }
+  .field__error::before { margin-right: 0; margin-left: var(--s-2); }
+  .credits > summary::after { content: "التفاصيل"; margin-left: 0; margin-right: var(--s-2); }
+  .credits[open] > summary::after { content: "إخفاء"; }
+}
+@media (min-width: 1024px) {
+  html[dir="rtl"] .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link { padding-left: var(--s-3); padding-right: 0; }
+  html[dir="rtl"] .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link::before,
+  html[dir="rtl"] .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link[aria-current="page"]::after { left: var(--s-3); right: 0; }
+}
+@media (max-width: 1023px) {
+  html[dir="rtl"] .nav__toggle { margin-left: 0; margin-right: auto; }
+  html[dir="rtl"] .nav:not(.is-open) .nav__actions { margin-left: 0; margin-right: auto; }
+  html[dir="rtl"] .nav:not(.is-open) .nav__actions + .nav__toggle { margin-right: 0; }
+  html[dir="rtl"] .nav.is-open .nav__link[aria-current="page"]::after { left: auto; right: 0; }
+}
+@media (max-width: 639px) {
+  html[dir="rtl"]:has(> body > nav.actionbar) .nav:not(.is-open) .nav__toggle { margin-left: 0; margin-right: auto; }
+}
+@media (scripting: none) and (max-width: 1023px) {
+  html[dir="rtl"] .nav__links { margin-right: 0; padding-right: 0; border-right: 0; margin-left: var(--s-3); padding-left: var(--s-2); border-left: 1px solid var(--line); }
+}
+// pinned-chapters (its moment.css loads after this file, so these carry html[dir] for weight)
+html[dir="rtl"] [data-moment="pinned-chapters"] .mo-pc__step { padding-left: 0; padding-right: var(--s-5); border-left: 0; border-right: 2px solid var(--line); }
+html[dir="rtl"] [data-moment="pinned-chapters"].is-live .mo-pc__step { border-right-color: var(--line); transition: border-color 300ms ease; }
+html[dir="rtl"] [data-moment="pinned-chapters"].is-live .mo-pc__step.is-on { border-right-color: var(--p-accent); }
+@media (min-width: 640px) {
+  html[dir="rtl"] [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__step { border-right: 0; padding-right: 0; }
+}

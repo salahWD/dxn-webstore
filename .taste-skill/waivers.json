@@ -1,0 +1,27 @@
+[
+  {
+    "check": "product-shown",
+    "target": "article#p106 > a.pcard__media",
+    "reason": "This is the catalogue of all 51 products, not one product's page: each pack shot is a grid card, and the product is shown large in the product thread that opens from its card."
+  },
+  {
+    "check": "phone-number",
+    "target": "nav__actions > a.btn.btn--primary",
+    "reason": "Every order on this store is a wa.me message to the client's own WhatsApp number, published on health.happiness2u.com; it is the shop's real order line, not an invented contact."
+  },
+  {
+    "check": "moment-none",
+    "target": "(the page)",
+    "reason": "The catalogue is a working list (filter, open, order); the site's dealt moment lives on the home page (#how, pinned chapters), and a moment here would sit between the shopper and the products."
+  },
+  {
+    "check": "copy-actions",
+    "target": "pcard__foot > a.btn.btn--primary",
+    "reason": "Each card's button sends that product's own pre-filled WhatsApp order (name, price, link); they are twelve different orders in a product grid, not twelve copies of one hero action."
+  },
+  {
+    "check": "action-repeat",
+    "target": "nav__actions > a.btn.btn--primary",
+    "reason": "The header button opens a general WhatsApp chat on every page; the buttons under it belong to the products on screen and each sends a different order, as any catalogue's per-product buttons do."
+  }
+]

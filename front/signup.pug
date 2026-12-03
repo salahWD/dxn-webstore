@@ -1,0 +1,46 @@
+include include/layout
+
++page({ title: 'حساب موزع جديد | طريق الصحة', description: 'أنشئ حساب موزع في طريق الصحة لتحصل على رابط متجر يرسل طلبات منتجات DXN إلى رقم واتساب الخاص بك.', current: 'signup', bar: false, bodyClass: 'page-operate page-auth' })
+
+  section.section.auth(aria-labelledby="auth-h")
+    .wrap.auth__grid
+      .auth__intro
+        h1#auth-h حساب موزع جديد
+        p.auth__lead سجّل رقم واتساب الذي تستقبل عليه الطلبات، فتحصل على رابط متجر باسمك. من يطلب من رابطك تصل رسالته إلى رقمك.
+        .bubble.bubble--in.auth__note
+          p
+            | لديك حساب؟
+            |
+            a.link(href="login.html")
+              | سجّل الدخول
+              svg.m-arrow(viewBox="0 0 12 12" aria-hidden="true")
+                path.m-arrow__stem(d="M1 6h8")
+                path.m-arrow__head(d="M4.5 2.5 8 6l-3.5 3.5")
+      form.form.auth__form.bubble(action="login.php?form=signup" method="post" novalidate data-fix="عدد الحقول التي تحتاج تصحيحاً: {n}")
+        .field
+          label(for="f-user") اسم المستخدم
+          input#f-user(name="username" type="text" autocomplete="username" required aria-describedby="f-user-err")
+          p.field__error#f-user-err(hidden) اختر اسم مستخدم.
+        .field
+          label(for="f-phone") رقم واتساب
+          input#f-phone(name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required pattern="[0-9+ ]{8,16}" aria-describedby="f-phone-hint f-phone-err")
+          p.field__hint#f-phone-hint بمفتاح البلد، بالأرقام فقط.
+          p.field__error#f-phone-err(hidden) اكتب رقم واتساب بمفتاح البلد، من 8 إلى 16 رقماً.
+        .field
+          label(for="f-email") البريد الإلكتروني
+          input#f-email(name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required aria-describedby="f-email-err")
+          p.field__error#f-email-err(hidden) اكتب بريداً إلكترونياً فيه @.
+        .field
+          label(for="f-address") المدينة والبلد
+          input#f-address(name="address" type="text" autocomplete="address-level2" placeholder="إسطنبول، تركيا" required aria-describedby="f-address-err")
+          p.field__error#f-address-err(hidden) اكتب مدينتك وبلدك.
+        .field.field--full
+          label(for="f-pass") كلمة المرور
+          input#f-pass(name="pass" type="password" autocomplete="new-password" required aria-describedby="f-pass-err")
+          p.field__error#f-pass-err(hidden) اختر كلمة مرور.
+        label.check.field--full(for="f-remember")
+          input#f-remember(name="remeber" type="checkbox" value="1")
+          span تذكرني على هذا الجهاز
+        .btn-row
+          button.btn.btn--ink(type="submit" name="signup") أنشئ الحساب
+        p.form__status(data-form-status)

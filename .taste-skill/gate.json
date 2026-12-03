@@ -1,0 +1,1251 @@
+{
+ "start": "2026-12-03T11:17:34.888Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-03T11:19:04.953Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 26,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-03T11:27:30.686Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 21,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-03T11:28:16.086Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 21,
+   "round": 3,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-03T11:29:38.300Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": true
+  },
+  {
+   "at": "2026-12-03T11:55:32.758Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist/index.html",
+  "url": null,
+  "root": "dist",
+  "kind": "product",
+  "category": "DXN natural health products",
+  "primary": "اطلب عبر واتساب",
+  "rounds": 3,
+  "start": "2026-12-03T11:17:34.888Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "999b005f3ec7a539:6809bf3f",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "999b005f3ec7a539",
+ "page": "dist/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "card-layout",
+    "where": "main#top > section.section.catalogue > div.wrap > div.pgrid \"مشروبات وأغذية قهوة لينجزي 3 في 1 لايت ي\"",
+    "msg": "12 of 12 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+    "fix": "a card layout at most twice on a page: build the other sections another way",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "card-layout"
+    ],
+    "wheres": [
+     "main#top > section.section.catalogue > div.wrap > div.pgrid \"مشروبات وأغذية قهوة لينجزي 3 في 1 لايت ي\""
+    ]
+   },
+   {
+    "check": "copy-actions",
+    "where": "article#p23 > div.pcard__body > div.pcard__foot > a.btn.btn--primary \"اطلب عبر واتساب\"",
+    "msg": "12 actions in the hero (\"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\"); at most 2",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-actions"
+    ],
+    "wheres": [
+     "article#p23 > div.pcard__body > div.pcard__foot > a.btn.btn--primary \"اطلب عبر واتساب\""
+    ]
+   },
+   {
+    "check": "stagger",
+    "where": "div.closing__links > div.grid > div.span-3.start-6 > ul \"مشروبات وأغذية مكملات غذائية عناية شخصية\"",
+    "msg": "4 rows start at 3 different left offsets (+25, +39, +42, +0px)",
+    "fix": "start every row of the list on one left edge",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "stagger"
+    ],
+    "wheres": [
+     "div.closing__links > div.grid > div.span-3.start-6 > ul \"مشروبات وأغذية مكملات غذائية عناية شخصية\""
+    ]
+   },
+   {
+    "check": "stagger",
+    "where": "div.closing__links > div.grid > div.span-2.footer__col:nth-of-type(3) > ul \"كل المنتجات طريقة الطلب انضم لنا\"",
+    "msg": "3 rows start at 3 different left offsets (+4, +0, +31px)",
+    "fix": "start every row of the list on one left edge",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "stagger"
+    ],
+    "wheres": [
+     "div.closing__links > div.grid > div.span-2.footer__col:nth-of-type(3) > ul \"كل المنتجات طريقة الطلب انضم لنا\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "section.section.catalogue > div.wrap > nav.legend > a.chip:nth-of-type(2) \"مشروبات وأغذية 20\"",
+    "msg": "left edge at 1072.5px, 14.5px off a common edge of its section at 1058px (3 elements, like article#p66); 1 more in this section off the grid too (p.catalogue__count at 1078.5px)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "section.section.catalogue > div.wrap > nav.legend > a.chip:nth-of-type(2) \"مشروبات وأغذية 20\""
+    ]
+   },
+   {
+    "check": "product-shown",
+    "where": "article#p106 > a.pcard__media > img \"img: لينجزي كيك الاناناس\"",
+    "msg": "the hero's product is drawn 264 x 112px, 21% of the 1280px content width at 1440px (its img is 290px wide): a product page shows the product at 80% of the content width or more (under 60% FAILs)",
+    "fix": "make the product the hero: the picture across the full content width (a stage as wide as the container, the product filling it, not a rounded box with the product at its middle); a render's still cropped to the product (data-product-fill up to 1.2, a wide view such as side), or the client's photograph at full width",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "product-shown"
+    ],
+    "wheres": [
+     "article#p106 > a.pcard__media > img \"img: لينجزي كيك الاناناس\""
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"https://wa.me/96181517910?text=%D9%85%D8\"",
+    "msg": "a WhatsApp link calls a number in a real dialable format: \"https://wa.me/96181517910?text=%D9%85%D8\"; a visitor can dial it and reach a stranger (and 53 more like it: article#p66 > div.pcard__body > div.pcard__foot > a.btn.btn--primary, article#p12 > div.pcard__body > div.pcard__foot > a.btn.btn--primary, article#p23 > div.pcard__body > div.pcard__foot > a.btn.btn--primary, ...)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"https://wa.me/96181517910?text=%D9%85%D8\""
+    ]
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"اطلب عبر واتساب\"",
+    "msg": "\"اطلب عبر واتساب\" shows 5 times on the first screen at 1440px (nav, hero, hero, hero, hero): three copies of one action on a screen read as clutter",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "action-repeat"
+    ],
+    "wheres": [
+     "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"اطلب عبر واتساب\""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a product page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page product --photo) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main#top > section.section.catalogue \"كل منتجات DXN51منتجاً بأسعار لبنان بالدو\"",
+    "msg": "the hero ends at 2008px on a 900px screen, 1108px below the fold: it ends at the fold, 1px either way (SR-1)",
+    "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main#top > section.section.catalogue \"كل منتجات DXN51منتجاً بأسعار لبنان بالدو\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "footer#contact \"اختر منتجك، ورسالة الطلب جاهزةاسم المنتج\"",
+    "msg": "the section starts at 2008px, 208px below the screen grid (2 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "footer#contact \"اختر منتجك، ورسالة الطلب جاهزةاسم المنتج\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "main#top > section.section.catalogue \"كل منتجات DXN51منتجاً بأسعار لبنان بالدو\"",
+    "msg": "the screen at scroll 1800px (stride 2) shows 136px of section 1 and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "main#top > section.section.catalogue \"كل منتجات DXN51منتجاً بأسعار لبنان بالدو\""
+    ]
+   },
+   {
+    "check": "one-heading",
+    "where": "article#p66 > div.pcard__body > h2.pcard__name \"قهوة لينجزي 3 في 1 لايت\"",
+    "msg": "the hero holds an h2 (12): its heading is the h1, and an h2 opens the next section (SR-5)",
+    "fix": "give each section one h2, first in its .wrap, and the hero only its h1",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-heading"
+    ],
+    "wheres": [
+     "article#p66 > div.pcard__body > h2.pcard__name \"قهوة لينجزي 3 في 1 لايت\""
+    ]
+   },
+   {
+    "check": "one-heading",
+    "where": "h2#close-h \"اختر منتجك، ورسالة الطلب جاهزة\"",
+    "msg": "headings of two sections show whole on one screen at 6 of 41 scroll positions (14.6%; at scroll 1300, 1350, 1400, 1450px), here with \"شراب الكوكوزي\": at most 3% on a desktop (SR-5)",
+    "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-heading"
+    ],
+    "wheres": [
+     "h2#close-h \"اختر منتجك، ورسالة الطلب جاهزة\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#top > section.section.catalogue > div.wrap \"كل منتجات DXN51منتجاً بأسعار لبنان بالدو\"",
+    "msg": "the hero's .wrap holds 4 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#top > section.section.catalogue > div.wrap \"كل منتجات DXN51منتجاً بأسعار لبنان بالدو\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "article#p66 > div.pcard__body > h2.pcard__name \"قهوة لينجزي 3 في 1 لايت\"",
+    "msg": "the h2 starts 996px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "article#p66 > div.pcard__body > h2.pcard__name \"قهوة لينجزي 3 في 1 لايت\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "article#p19 > div.pcard__body > h2.pcard__name \"كريم كافيه\"",
+    "msg": "the h2 starts 996px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "article#p19 > div.pcard__body > h2.pcard__name \"كريم كافيه\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "article#p24 > div.pcard__body > h2.pcard__name \"شراب الكوكوزي\"",
+    "msg": "the h2 starts 996px right of the container's left: every h1 and h2 starts on it, 2px either way (and 14 more like it: x 995, \"كل منتجات DXN\", x 804) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "article#p24 > div.pcard__body > h2.pcard__name \"شراب الكوكوزي\""
+    ]
+   },
+   {
+    "check": "card-layout",
+    "where": "main#top > section.section.catalogue > div.wrap > div.pgrid \"مشروبات وأغذية قهوة لينجزي 3 في 1 لايت $\"",
+    "msg": "12 of 12 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+    "fix": "a card layout at most twice on a page: build the other sections another way",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "card-layout"
+    ],
+    "wheres": [
+     "main#top > section.section.catalogue > div.wrap > div.pgrid \"مشروبات وأغذية قهوة لينجزي 3 في 1 لايت $\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "div.catalogue__head > div:nth-of-type(1) > p.catalogue__count > img.price__flag \"img: lebanon.png\"",
+    "msg": "left edge at 211px, 10px off a common edge of its section at 201px (6 elements, like article#p66)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div.catalogue__head > div:nth-of-type(1) > p.catalogue__count > img.price__flag \"img: lebanon.png\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "div.closing__cta.close--word > div.section-head--split > div > p.closing__line \"اسم المنتج وسعره لبلدك ورابطه في رسالة و\"",
+    "msg": "left edge at 30.5px, 6.5px off the page margin at 24px (8 elements, like a.btn.btn--primary); 1 more in this section off the grid too (p.footer__lede at 32.5px)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div.closing__cta.close--word > div.section-head--split > div > p.closing__line \"اسم المنتج وسعره لبلدك ورابطه في رسالة و\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "section.section.catalogue h1 \"كل منتجات DXN\"",
+    "msg": "starts at x 995; the lines are 80 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "section.section.catalogue h1 \"كل منتجات DXN\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "section.section.catalogue p.catalogue__count \"51منتجاً بأسعار لبنان بالدولار\"",
+    "msg": "starts at x 995; the lines are 80 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "section.section.catalogue p.catalogue__count \"51منتجاً بأسعار لبنان بالدولار\""
+    ]
+   },
+   {
+    "check": "edge-right",
+    "where": "nav actions",
+    "msg": "end at x 400.9, the page's right line is 1360",
+    "fix": "end it on the .wrap right line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-right"
+    ],
+    "wheres": [
+     "nav actions"
+    ]
+   },
+   {
+    "check": "hero-fold",
+    "where": "section.section.catalogue section.section.catalogue \"كل منتجات DXN51منتجاً بأسعار لبن\"",
+    "msg": "ends at y 2008, past the fold (900): 2.23 screens tall",
+    "fix": "the hero fills the first screen alone, its button inside it",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-fold"
+    ],
+    "wheres": [
+     "section.section.catalogue section.section.catalogue \"كل منتجات DXN51منتجاً بأسعار لبن\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "nav logo",
+    "msg": "at x 326, the page's left line is 24, or its centre on the centre line 195",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "nav logo"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "cut-text",
+    "where": "article#p66 > div.pcard__body > p.pcard__desc \"يُحَبِّذ الجميع الطريقة السهلة لصنع القه\"",
+    "msg": "clamped to 2 lines (and 8 more like it: \"كورديسيبس قهوة 3 في 1 وض\", \"مزيج خاص من اجود انواع ح\", \"قهوة صحية عضوية خالية من\", \"عصير ليمونزي: مشروب لذيذ\", ...)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "article#p19 > div.pcard__body > p.pcard__desc \"قهوة صحية عضوية خالية من السكر مع مزيج م\"",
+    "msg": "sits across the edge of a panel behind it (and 4 more like it: \"عصير ليمونزي: مشروب لذيذ\", \"كاكاو كوكوزي مكون من افخ\", \"كورديباين هو عبارة عن خل\", \"السبيرولينا (ملعقة واحدة\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headline",
+    "where": "h1#catalogue-h \"كل منتجات DXN\"",
+    "msg": "the h1 has 1 word (2 to 8 read at a glance)",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "section.section.catalogue > div.wrap > nav.legend > a.chip:nth-of-type(2) \"مشروبات وأغذية 20\"",
+    "msg": "\"مشروبات وأغذية 20\" does not start with a verb (book, buy, try, start, get, see...) (and 8 more like it: \"مكملات غذائية 7\", \"عناية شخصية 9\", \"مستحضرات تجميلية 15\", \"1\", ...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "section.section.catalogue > div.wrap > nav.pager > a.pager__step:nth-of-type(1) \"السابقة\"",
+    "msg": "2 labels for one target /index.html: \"السابقة\", \"1\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "section.section.catalogue > div.wrap > nav.pager > a:nth-of-type(3) \"2\"",
+    "msg": "2 labels for one target /index.html?page=2: \"2\", \"التالية\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "body-size",
+    "where": "article#p66 > div.pcard__body > p.pcard__desc \"يُحَبِّذ الجميع الطريقة السهلة لصنع القه\"",
+    "msg": "10 of 10 paragraphs of running text are set under 16px (14px)",
+    "fix": "set running text at 16px or more",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "section.section.catalogue > div.wrap > nav.pager > a.pager__step:nth-of-type(1) \"السابقة\"",
+    "msg": "the button \"السابقة\" (#ffffff) stands only 1.13:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "section.section.catalogue > div.wrap > nav.pager > a.pager__step:nth-of-type(7) \"التالية\"",
+    "msg": "the button \"التالية\" (#ffffff) stands only 1.14:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-action",
+    "where": "article#p19 > div.pcard__body > div.pcard__foot > a.btn.btn--primary",
+    "msg": "the hero's second button \"اطلب عبر واتساب\" starts 354px below the first screen (900px tall): it is not seen on load",
+    "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-action",
+    "where": "article#p1 > div.pcard__body > div.pcard__foot > a.btn.btn--primary",
+    "msg": "the hero's second button \"اطلب عبر واتساب\" starts 354px below the first screen (900px tall): it is not seen on load",
+    "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-action",
+    "where": "article#p42 > div.pcard__body > div.pcard__foot > a.btn.btn--primary",
+    "msg": "the hero's second button \"اطلب عبر واتساب\" starts 354px below the first screen (900px tall): it is not seen on load",
+    "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-action",
+    "where": "article#p50 > div.pcard__body > div.pcard__foot > a.btn.btn--primary",
+    "msg": "the hero's second button \"اطلب عبر واتساب\" starts 354px below the first screen (900px tall): it is not seen on load",
+    "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-action",
+    "where": "article#p24 > div.pcard__body > div.pcard__foot > a.btn.btn--primary",
+    "msg": "the hero's second button \"اطلب عبر واتساب\" starts 846px below the first screen (900px tall): it is not seen on load",
+    "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-action",
+    "where": "article#p7 > div.pcard__body > div.pcard__foot > a.btn.btn--primary",
+    "msg": "the hero's second button \"اطلب عبر واتساب\" starts 846px below the first screen (900px tall): it is not seen on load",
+    "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-action",
+    "where": "article#p106 > div.pcard__body > div.pcard__foot > a.btn.btn--primary",
+    "msg": "the hero's second button \"اطلب عبر واتساب\" starts 846px below the first screen (900px tall): it is not seen on load",
+    "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-action",
+    "where": "article#p33 > div.pcard__body > div.pcard__foot > a.btn.btn--primary",
+    "msg": "the hero's second button \"اطلب عبر واتساب\" starts 846px below the first screen (900px tall): it is not seen on load",
+    "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-count",
+    "where": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary",
+    "msg": "the main action \"اطلب عبر واتساب\" is on 16 buttons and links: the nav, the hero and the closing call carry it; elsewhere a section has its own action",
+    "fix": "the main action in the nav, the hero and the closing call; give the other sections their own action",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "product-shown",
+    "where": "(the page)",
+    "msg": "no picture on this product page shows the products: its 52 pictures are \"قهوة لينجزي 3 في 1 لايت\", \"قهوة الكورديسبس\", \"قهوة لينجزي 3 في 1\", ...",
+    "fix": "show the products itself: the client's photographs, a render or a print object of it (assets/objects), never mood stock in its place",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-order",
+    "where": "div.closing__links:nth-of-type(2) > div.grid:nth-of-type(1) > div.span-3.start-6:nth-of-type(2) > h4 \"الأقسام\"",
+    "msg": "\"الأقسام\" is an h4 after an h2: a level is skipped (in the header or footer)",
+    "fix": "step down one level at a time (h1, h2, h3): change the tag, not the look; a footer's column heads are h3",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > a.skip-link:nth-of-type(1) \"انتقل إلى المحتوى\"",
+    "msg": "the first Tab stop is \"انتقل إلى المحتوى\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its first item starts 13px inside the content's edge (24px), while its last ends on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "article#p66 > div.pcard__body > div.pcard__foot > a.btn.btn--primary \"اطلب عبر واتساب\"",
+    "msg": "a 137x40px tap target (and 1 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "article#p12 > div.pcard__body > h2.pcard__name > a \"قهوة الكورديسبس\"",
+    "msg": "a 137x32px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-family",
+    "where": "header.nav.nav--split",
+    "msg": "the nav's links come in 2 sizes (15, 17px)",
+    "fix": "keep one nav on every screen: the same bar, fill, links and type",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-action",
+    "where": "article#p23 > div.pcard__body > div.pcard__foot > a.btn.btn--primary",
+    "msg": "the hero's second button \"اطلب عبر واتساب\" starts 77px below the first screen (844px tall): it is not seen on load",
+    "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-action",
+    "where": "article#p5 > div.pcard__body > div.pcard__foot > a.btn.btn--primary",
+    "msg": "the hero's second button \"اطلب عبر واتساب\" starts 77px below the first screen (844px tall): it is not seen on load",
+    "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "article#p19 > div.pcard__body > h2.pcard__name > a \"كريم كافيه\"",
+    "msg": "a 102x32px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-exclaim",
+    "msg": "1 line with an exclamation mark",
+    "fix": "end on a full stop: copy.md bans exclamation marks (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"هل تبحثين عن سر الصحة...\"",
+    "exact": false
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x1",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"51 / 51 / 20 / 7 / 9 ...\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 83,
+   "layout": 3
+  }
+ },
+ "open": [
+  {
+   "check": "card-layout",
+   "where": "main#top > section.section.catalogue > div.wrap > div.pgrid \"مشروبات وأغذية قهوة لينجزي 3 في 1 لايت ي\"",
+   "msg": "12 of 12 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+   "fix": "a card layout at most twice on a page: build the other sections another way",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "card-layout"
+   ],
+   "wheres": [
+    "main#top > section.section.catalogue > div.wrap > div.pgrid \"مشروبات وأغذية قهوة لينجزي 3 في 1 لايت ي\""
+   ]
+  },
+  {
+   "check": "stagger",
+   "where": "div.closing__links > div.grid > div.span-3.start-6 > ul \"مشروبات وأغذية مكملات غذائية عناية شخصية\"",
+   "msg": "4 rows start at 3 different left offsets (+25, +39, +42, +0px)",
+   "fix": "start every row of the list on one left edge",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "stagger"
+   ],
+   "wheres": [
+    "div.closing__links > div.grid > div.span-3.start-6 > ul \"مشروبات وأغذية مكملات غذائية عناية شخصية\""
+   ]
+  },
+  {
+   "check": "stagger",
+   "where": "div.closing__links > div.grid > div.span-2.footer__col:nth-of-type(3) > ul \"كل المنتجات طريقة الطلب انضم لنا\"",
+   "msg": "3 rows start at 3 different left offsets (+4, +0, +31px)",
+   "fix": "start every row of the list on one left edge",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "stagger"
+   ],
+   "wheres": [
+    "div.closing__links > div.grid > div.span-2.footer__col:nth-of-type(3) > ul \"كل المنتجات طريقة الطلب انضم لنا\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "section.section.catalogue > div.wrap > nav.legend > a.chip:nth-of-type(2) \"مشروبات وأغذية 20\"",
+   "msg": "left edge at 1072.5px, 14.5px off a common edge of its section at 1058px (3 elements, like article#p66); 1 more in this section off the grid too (p.catalogue__count at 1078.5px)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "section.section.catalogue > div.wrap > nav.legend > a.chip:nth-of-type(2) \"مشروبات وأغذية 20\""
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main#top > section.section.catalogue \"كل منتجات DXN51منتجاً بأسعار لبنان بالدو\"",
+   "msg": "the hero ends at 2008px on a 900px screen, 1108px below the fold: it ends at the fold, 1px either way (SR-1)",
+   "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main#top > section.section.catalogue \"كل منتجات DXN51منتجاً بأسعار لبنان بالدو\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "footer#contact \"اختر منتجك، ورسالة الطلب جاهزةاسم المنتج\"",
+   "msg": "the section starts at 2008px, 208px below the screen grid (2 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "footer#contact \"اختر منتجك، ورسالة الطلب جاهزةاسم المنتج\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "main#top > section.section.catalogue \"كل منتجات DXN51منتجاً بأسعار لبنان بالدو\"",
+   "msg": "the screen at scroll 1800px (stride 2) shows 136px of section 1 and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "main#top > section.section.catalogue \"كل منتجات DXN51منتجاً بأسعار لبنان بالدو\""
+   ]
+  },
+  {
+   "check": "one-heading",
+   "where": "article#p66 > div.pcard__body > h2.pcard__name \"قهوة لينجزي 3 في 1 لايت\"",
+   "msg": "the hero holds an h2 (12): its heading is the h1, and an h2 opens the next section (SR-5)",
+   "fix": "give each section one h2, first in its .wrap, and the hero only its h1",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-heading"
+   ],
+   "wheres": [
+    "article#p66 > div.pcard__body > h2.pcard__name \"قهوة لينجزي 3 في 1 لايت\""
+   ]
+  },
+  {
+   "check": "one-heading",
+   "where": "h2#close-h \"اختر منتجك، ورسالة الطلب جاهزة\"",
+   "msg": "headings of two sections show whole on one screen at 6 of 41 scroll positions (14.6%; at scroll 1300, 1350, 1400, 1450px), here with \"شراب الكوكوزي\": at most 3% on a desktop (SR-5)",
+   "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-heading"
+   ],
+   "wheres": [
+    "h2#close-h \"اختر منتجك، ورسالة الطلب جاهزة\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#top > section.section.catalogue > div.wrap \"كل منتجات DXN51منتجاً بأسعار لبنان بالدو\"",
+   "msg": "the hero's .wrap holds 4 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#top > section.section.catalogue > div.wrap \"كل منتجات DXN51منتجاً بأسعار لبنان بالدو\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "article#p66 > div.pcard__body > h2.pcard__name \"قهوة لينجزي 3 في 1 لايت\"",
+   "msg": "the h2 starts 996px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "article#p66 > div.pcard__body > h2.pcard__name \"قهوة لينجزي 3 في 1 لايت\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "article#p19 > div.pcard__body > h2.pcard__name \"كريم كافيه\"",
+   "msg": "the h2 starts 996px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "article#p19 > div.pcard__body > h2.pcard__name \"كريم كافيه\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "article#p24 > div.pcard__body > h2.pcard__name \"شراب الكوكوزي\"",
+   "msg": "the h2 starts 996px right of the container's left: every h1 and h2 starts on it, 2px either way (and 14 more like it: x 995, \"كل منتجات DXN\", x 804) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "article#p24 > div.pcard__body > h2.pcard__name \"شراب الكوكوزي\""
+   ]
+  },
+  {
+   "check": "card-layout",
+   "where": "main#top > section.section.catalogue > div.wrap > div.pgrid \"مشروبات وأغذية قهوة لينجزي 3 في 1 لايت $\"",
+   "msg": "12 of 12 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+   "fix": "a card layout at most twice on a page: build the other sections another way",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "card-layout"
+   ],
+   "wheres": [
+    "main#top > section.section.catalogue > div.wrap > div.pgrid \"مشروبات وأغذية قهوة لينجزي 3 في 1 لايت $\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "div.catalogue__head > div:nth-of-type(1) > p.catalogue__count > img.price__flag \"img: lebanon.png\"",
+   "msg": "left edge at 211px, 10px off a common edge of its section at 201px (6 elements, like article#p66)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.catalogue__head > div:nth-of-type(1) > p.catalogue__count > img.price__flag \"img: lebanon.png\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "div.closing__cta.close--word > div.section-head--split > div > p.closing__line \"اسم المنتج وسعره لبلدك ورابطه في رسالة و\"",
+   "msg": "left edge at 30.5px, 6.5px off the page margin at 24px (8 elements, like a.btn.btn--primary); 1 more in this section off the grid too (p.footer__lede at 32.5px)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.closing__cta.close--word > div.section-head--split > div > p.closing__line \"اسم المنتج وسعره لبلدك ورابطه في رسالة و\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "section.section.catalogue h1 \"كل منتجات DXN\"",
+   "msg": "starts at x 995; the lines are 80 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "section.section.catalogue h1 \"كل منتجات DXN\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "section.section.catalogue p.catalogue__count \"51منتجاً بأسعار لبنان بالدولار\"",
+   "msg": "starts at x 995; the lines are 80 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "section.section.catalogue p.catalogue__count \"51منتجاً بأسعار لبنان بالدولار\""
+   ]
+  },
+  {
+   "check": "edge-right",
+   "where": "nav actions",
+   "msg": "end at x 400.9, the page's right line is 1360",
+   "fix": "end it on the .wrap right line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-right"
+   ],
+   "wheres": [
+    "nav actions"
+   ]
+  },
+  {
+   "check": "hero-fold",
+   "where": "section.section.catalogue section.section.catalogue \"كل منتجات DXN51منتجاً بأسعار لبن\"",
+   "msg": "ends at y 2008, past the fold (900): 2.23 screens tall",
+   "fix": "the hero fills the first screen alone, its button inside it",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-fold"
+   ],
+   "wheres": [
+    "section.section.catalogue section.section.catalogue \"كل منتجات DXN51منتجاً بأسعار لبن\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "nav logo",
+   "msg": "at x 326, the page's left line is 24, or its centre on the centre line 195",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "nav logo"
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "copy-actions",
+   "where": "article#p23 > div.pcard__body > div.pcard__foot > a.btn.btn--primary \"اطلب عبر واتساب\"",
+   "msg": "12 actions in the hero (\"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\", \"اطلب عبر واتساب\"); at most 2",
+   "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-actions"
+   ],
+   "wheres": [
+    "article#p23 > div.pcard__body > div.pcard__foot > a.btn.btn--primary \"اطلب عبر واتساب\""
+   ],
+   "reason": "Each card's button sends that product's own pre-filled WhatsApp order (name, price, link); they are twelve different orders in a product grid, not twelve copies of one hero action."
+  },
+  {
+   "check": "product-shown",
+   "where": "article#p106 > a.pcard__media > img \"img: لينجزي كيك الاناناس\"",
+   "msg": "the hero's product is drawn 264 x 112px, 21% of the 1280px content width at 1440px (its img is 290px wide): a product page shows the product at 80% of the content width or more (under 60% FAILs)",
+   "fix": "make the product the hero: the picture across the full content width (a stage as wide as the container, the product filling it, not a rounded box with the product at its middle); a render's still cropped to the product (data-product-fill up to 1.2, a wide view such as side), or the client's photograph at full width",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "product-shown"
+   ],
+   "wheres": [
+    "article#p106 > a.pcard__media > img \"img: لينجزي كيك الاناناس\""
+   ],
+   "reason": "This is the catalogue of all 51 products, not one product's page: each pack shot is a grid card, and the product is shown large in the product thread that opens from its card."
+  },
+  {
+   "check": "phone-number",
+   "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"https://wa.me/96181517910?text=%D9%85%D8\"",
+   "msg": "a WhatsApp link calls a number in a real dialable format: \"https://wa.me/96181517910?text=%D9%85%D8\"; a visitor can dial it and reach a stranger (and 53 more like it: article#p66 > div.pcard__body > div.pcard__foot > a.btn.btn--primary, article#p12 > div.pcard__body > div.pcard__foot > a.btn.btn--primary, article#p23 > div.pcard__body > div.pcard__foot > a.btn.btn--primary, ...)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"https://wa.me/96181517910?text=%D9%85%D8\""
+   ],
+   "reason": "Every order on this store is a wa.me message to the client's own WhatsApp number, published on health.happiness2u.com; it is the shop's real order line, not an invented contact."
+  },
+  {
+   "check": "action-repeat",
+   "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"اطلب عبر واتساب\"",
+   "msg": "\"اطلب عبر واتساب\" shows 5 times on the first screen at 1440px (nav, hero, hero, hero, hero): three copies of one action on a screen read as clutter",
+   "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "action-repeat"
+   ],
+   "wheres": [
+    "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"اطلب عبر واتساب\""
+   ],
+   "reason": "The header button opens a general WhatsApp chat on every page; the buttons under it belong to the products on screen and each sends a different order, as any catalogue's per-product buttons do."
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a product page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page product --photo) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ],
+   "reason": "The catalogue is a working list (filter, open, order); the site's dealt moment lives on the home page (#how, pinned chapters), and a moment here would sit between the shopper and the products."
+  }
+ ],
+ "warnCount": 30,
+ "at": "2026-12-03T11:28:16.087Z",
+ "openTold": true
+}
